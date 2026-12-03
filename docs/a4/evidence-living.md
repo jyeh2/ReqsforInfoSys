@@ -1,97 +1,169 @@
-# Evidence for a single mode (Step 5): living spec
+# Evidence for a single mode (Step 5)
 
-> **Draft prepared by the agent.** Every result below marked *(agent run)* was produced by Claude Code, not
-> by the member. The kit requires the member to run each check themselves: re-run the commands, compare,
-> and replace the marker with your own result. Fields marked TODO need the member.
+> **Status: draft by the agent.** The results below come from scripts the agent ran. The kit says "Run each
+> check yourself. Do not accept the agent's report of a result as evidence." Re-run the commands in "How we
+> measured", compare the output, and remove this note. Fields marked TODO need the member.
 
 - **Member:** jyeh2 (TODO: full name)
 - **Mode:** living
-- **Branch:** `a4-living-jyeh2` (commits `7340ce6`, `7c5c64c` on top of `a759f3f`)
-- **Claude Code model:** Opus 5.5 (`claude-opus-5-5`). TODO: confirm with `/status`, and say why if it differs from the model the group agreed on
-- **Effort level:** TODO: confirm with `/effort`
-- **Time spent:** TODO (the session started about 13:05 and the last commit was about 13:50 on 2026-12-03, not counting the AC-5 test or the probe)
-- **Session logs:** `docs/a4/session-logs-living/`, copied after Step 5 with `bash a4-kit/a4-setup.sh save-logs living`
+- **Branch:** `a4-living-jyeh2` (working folder `ReqsforInfoSys-a4-living-jyeh2`)
+- **Claude Code model:** Opus 5.5 (`claude-opus-5-5`). The session log records `claude-opus-5-5` on every
+  assistant turn. TODO: confirm against `/status`.
+- **Effort level:** TODO: the level shown by `/effort`.
+- **Time spent:** all on 2026-12-03 local time, from the session log and the commits:
+  - Implementation (orientation, spec edits, code, own checks, first commit): about 33 min (13:02–13:35,
+    commit `7340ce6`).
+  - Downstream (goal model SVG, measurement, regression, this draft): about 25 min (13:35–13:59 for
+    `7c5c64c`, then until 14:22 for the first draft of this file).
+  - Restructuring this file to match the group's layout: until about 15:00.
+  - Not counted: the setup script, AC-5 (not run yet) and the fresh-session probe (not run yet).
+- **Session logs:** `docs/a4/session-logs-living/`, copied after Step 5 with
+  `bash a4-kit/a4-setup.sh save-logs living`. One conversation, started 18:02 UTC and resumed once after an
+  interruption, so it shows as two files: `b4c5e74a-….jsonl` (18:02–18:20 UTC, until the interruption)
+  and `b44f8814-….jsonl` (18:02–19:58 UTC and later, the resumed conversation including the first part).
+  TODO: add the probe session when it exists.
+
+**Living-spec check.** The change edits the V2 Spec Kit artifacts in place. No new spec directory was
+created. `git diff --stat a759f3f HEAD` in the working folder touches `specs/002-csa-box-swaps-v2/`
+(`spec.md`, `plan.md`, `research.md`, `tasks.md`, `quickstart.md`, `contracts/ui.md`),
+`docs/traceability.md` (new §6), `docs/goalmodel/` (softgoal SQ-1 in `.md`, `.py`, `.mmd`, `.svg`) and
+`README.md`. `specs/001-csa-box-swaps` and `.specify/memory` are byte-identical to the starting point
+(`git diff --quiet` exits 0). New and changed text is marked **[CR-4]**: FR-025, US4 scenarios 5–7,
+SC-008, A-9 to A-12 and R-7 in `spec.md`; V2-9 in `research.md`; Phase 8 (T021–T026) in `tasks.md`.
+Code: `PackingView.tsx`, new `.pack-*` rules in `styles.css`, one new test in `packing.test.ts`; `v2/`
+rebuilt.
+
+**Which version of the criteria.** The agent read `docs/a4/quality-requirement.md` from the group
+repository at `559bb92`, which is the revised version ("fix CR-4 measurement script and clarify acceptance
+criteria"). This branch was built and measured against the same criteria every member is compared on.
+
+**How we measured.** The branch was served with `cd frontend && APP_VERSION=v2 npx vite --port 5173`, at
+`http://localhost:5173/ReqsforInfoSys/v2/`. Chrome was used through `CHROME=/usr/bin/google-chrome`. The
+group script was run without changes:
+`python3 docs/a4/baseline/measure_packing.py http://localhost:5173/ReqsforInfoSys/v2/ docs/a4/evidence-living`.
+The raw output is [`summary.txt`](evidence-living/summary.txt),
+[`measurements.json`](evidence-living/measurements.json), [`packing.png`](evidence-living/packing.png) and
+[`packing-gray.png`](evidence-living/packing-gray.png). The V2 baseline is `baseline/v2/summary.txt`.
+
+Three additional checks were made, and the tables always name which result comes from them:
+
+- **AC-1 with scrolling** ([`ac1-scrolled/`](evidence-living/ac1-scrolled/)). The script in
+  `run_scrolled.py` runs the group script with one added line, which scrolls each probed row into view
+  before probing (P-1). It changes nothing else.
+- **Boundary check** ([`regression/boundary.py`](evidence-living/regression/boundary.py),
+  [`regression/boundary.json`](evidence-living/regression/boundary.json)): text contrast, line movement and
+  order when ticking, and one-tap untick.
+- **Regression walkthrough** ([`regression/regression.py`](evidence-living/regression/regression.py),
+  [`regression/regression.json`](evidence-living/regression/regression.json)): the V2 quickstart flow in the
+  browser, with one check for each requirement in section 2.
 
 ## 1. Acceptance criteria
 
-Measured with `docs/a4/baseline/measure_packing.py` against the branch served locally
-(`cd frontend && APP_VERSION=v2 npm run dev`, URL `http://localhost:5173/ReqsforInfoSys/v2/`), Chrome at
-`/usr/bin/google-chrome`. Output: [`baseline/living/`](baseline/living/) *(agent run)*.
+Run each check yourself. Do not accept the agent's report of a result as evidence.
 
 | Criterion | Baseline on V2 | Result on this branch | Target met? | Evidence |
 | --- | --- | --- | --- | --- |
-| AC-1 tap targets | Line 97.9 × 19.2 px; box buttons 27.7 px high | Unmodified script: Sam's 7 lines **0 × 0**, Raj's swap line 435.6 × 69.8, box buttons 435 × 48. With a copy of the script that scrolls each line into view before probing: every line **435.6 × 52.0**, box buttons 435 × 48 | Target met (48 × 48), see note | `baseline/living/summary.txt`; `baseline/living-scrolled-probe/summary.txt` |
-| AC-2 ticked cue | 0 of 3 lines with a cue | 3 of 3 lines with 4 cues each: `::before` ✓, font weight, strike-through, text ("To pack" → "Packed") | Target met (≥ 2) | `baseline/living/summary.txt`; `baseline/living/packing-gray.png` |
-| AC-3 item text | 14.4 px | 18 px on all 28 lines; 2 of 4 cards fully visible (boundary ≥ 2) | Target met | `baseline/living/summary.txt` |
-| AC-4 swap marker | "swap for Potatoes", 11.52 px, after the item | "SWAP", 18 px (item 18 px), before the item, line names Potatoes ("replaces 2 lb Potatoes") | Target met | `baseline/living/summary.txt`; `baseline/living/packing.png` |
-| AC-5 gloved packing | Not yet measured | TODO: 3 runs on V2 and 3 on the branch, same gloves and device | TODO | TODO |
-| Boundary: axe | 0 violations | 0 WCAG 2.2 A/AA violations; `target-size` passed | Met | `baseline/living/summary.txt` |
+| AC-1 Tap targets | Clickable area of a line 97.9 × 19.2 px (checkbox 13 × 13). Box buttons 27.7 px high. | **Script as specified:** Raj's swap line 435.6 × 69.8. **All 7 of Sam's lines 0.0 × 0.0.** Box buttons 435 × 48. Tick control 28 × 28. The zeros are a script defect, not a missing target: Sam's card lies below the 800 px fold and the script clicks there without scrolling (P-1). **With scrolling:** each of Sam's 7 lines is 435.6 × 52.0; Raj's swap line 435.6 × 69.8. **Boundary:** one tap unticks a ticked line; "Mark box checked" stays disabled until every line is ticked (FR-016); axe 0 WCAG 2.2 A/AA violations, `target-size` passed. | **Yes, target (48 × 48)**, shown by the scrolled run. The script's own summary cannot show it. | `summary.txt` AC-1 block; `ac1-scrolled/summary.txt`; `regression/boundary.json`; `regression/regression.json` FR-016 |
+| AC-2 Ticked cue without color | 0 of 3 ticked lines show a cue | 3 of 3 of Raj's ticked lines show 4 cues each: `::before` content (✓), font weight, `textDecorationLine` (strike-through) and different text ("To pack" → "Packed"). **Boundary:** lowest text contrast 5.57:1 ("To pack" status); item text 15.76:1 unticked and 13.42:1 ticked; no line moves or reorders when ticked. | **Yes, target** (at least 2 cues on each line) | `summary.txt` AC-2 block; `packing-gray.png`; `regression/boundary.json` |
+| AC-3 Item text size | 14.4 px on all 28 lines | 18 px on all 28 lines. **Boundary:** 2 of 4 member cards fully visible (V2: 4 of 4); lines and their order unchanged (unit test in `packing.test.ts`; `boundary.json`). | **Yes, target (18 px).** The card boundary is met at its minimum of 2. | `summary.txt` first lines and AC-3 block |
+| AC-4 Swap marker | "swap for Potatoes", 11.52 px (item 14.4 px), names the replaced item, after the item name | Marker "SWAP" (CSS uppercase of "Swap"), 18 px (item 18 px, at least item size: True). Names the replaced item: True ("replaces 2 lb Potatoes"). Before the item name: True. | **Yes, target** | `summary.txt` AC-4 block; `packing.png` |
+| AC-5 Gloved packer, 4 boxes | TODO: 3 runs on V2 | TODO: 3 runs on the branch, same packer, gloves and device; record glove type and device model | TODO | TODO: manual runs |
+| Boundary: accessibility | axe 0 violations | axe 0 violations | Holds | `summary.txt` |
 
-**Note on AC-1.** The script clicks at the control's viewport coordinates and never scrolls. On V2 all 4
-cards fit on screen. On this branch only 2 of 4 do (accepted trade-off R-7), so Sam's card sits below
-800 px and every click lands outside the viewport. That is why the unmodified run reports 0 × 0. The
-`living-scrolled-probe` run is the same script with one added line at the top of `probe_target`
-(`scrollIntoView({block: 'center'})` on the row). The group should decide whether to fix the script
-and re-measure V2 with the fix.
+**AC-5 runs.** TODO. Setup before each run: Reset demo, publish, Raj requests Potatoes → Sweet potatoes,
+approve, confirm, Packer view with no ticks. Time in seconds and note which line each wrong tap hit.
+
+| Run | Build | Wrong taps | Errors left at end | Time (first tap → last "Mark box checked") |
+|---|---|---|---|---|
+| 1 | V2 | | | |
+| 2 | Branch | | | |
+| 3 | V2 | | | |
+| 4 | Branch | | | |
+| 5 | V2 | | | |
+| 6 | Branch | | | |
 
 ## 2. Regression check
 
-These requirements are marked fully satisfied for V2 in `docs/traceability.md` §1 and §5. I re-checked
-them on the branch with a scripted browser walkthrough at 1280 × 800 *(agent run)*, plus `npm test`
-(34 of 34 pass, including the existing `swaps.test.ts`, `reducer.test.ts` and `packing.test.ts`). Source
-diff against V2: only `PackingView.tsx`, `styles.css` and `packing.test.ts` changed.
+List every requirement that the A3 matrix marked as fully satisfied in V2, and the result of re-verifying each requirement on this branch.
+
+Evidence used:
+
+- **(B)** Browser walkthrough on the branch at 1280 × 800 (`regression/regression.py`): 23 of 23 checks
+  pass (`regression/regression.json`).
+- **(T)** The domain unit tests pass: `npm test`, 6 files, 34 passed (the 33 V2 tests unchanged, plus one
+  new test that a swap keeps its line position and the plan order). `tsc --noEmit` passes.
+- **(D)** The diff from the starting point changes only `frontend/src/components/PackingView.tsx`,
+  `frontend/src/styles.css` (new `.pack-*` rules; the unused `.check-list` rules removed; they were used only
+  by the Packer view) and `frontend/src/domain/packing.test.ts`. No domain, state, data or other component
+  file changed.
 
 | Requirement | Still satisfied? | Evidence |
 | --- | --- | --- |
-| FR-001 Harvest items listed | Yes | Planner lists Carrots … Sweet potatoes |
-| FR-002 Value vs share value, shortfall | Yes | "meets share value"; setting Carrots to 0 shows "short by" |
-| FR-003 Infeasible items flagged | Yes | Carrots 999 per box → "Not enough harvest" |
-| FR-004 Publish only when valid | Yes | Publish disabled while infeasible, enabled when restored |
-| FR-005 Confirm | Yes | "Confirm box" → member sees confirmed contents |
-| FR-006 Draft / "Provisional — may change" | Yes | Raj: "has not been published yet", then "Provisional — may change" |
-| FR-007 Confirmed with time | Yes | Raj's confirmed view |
-| FR-008 Change markers, summary, approved swap | Yes | "Changed since first estimate: was 2 lb Apples"; "Different from the first estimate"; "Your approved swap" |
-| FR-011 Request before cutoff | Yes | Raj Potatoes → Sweet potatoes shows "Pending" |
-| FR-014 Late request declined with reason | Yes | Wed 21:00, Mei's request → "Received after the swap cutoff" |
-| FR-015 Packing list with approved swap | Yes | Raj's card shows "SWAP 2 lb Sweet potatoes"; Sam's card keeps Potatoes |
-| FR-016 Box checked only when all lines ticked | Yes | "Mark box checked" disabled with 6 of 7 ticked, enabled at 7 of 7, then "Checked" |
-| FR-018 Edits blocked after cutoff | Yes | Wed 21:00: planner quantity inputs disabled |
-| FR-019 Role switcher | Yes | Used throughout |
-| FR-020 Demo clock | Yes | Presets Mon 09:00, Wed 21:00, Packing starts; "Lists locked" notice at packing |
-| FR-021 Reset demo | Yes | Used at the start of each run |
-| FR-022 No requirement IDs, no safety claims | Yes | No `FR-` text on screen; banner "not a food-safety or allergen guarantee" |
-| FR-023 Draft warning / not available this week | Yes | "Members can't request swaps until you publish this box. 2 d 11 h left until the swap cutoff."; "published after cutoff" case in unit tests |
-| FR-024 Requests closed vs list locked | Yes | Wed 21:00: "Swap requests closed … locks at …" |
+| FR-001 Harvest items with qty and value | Yes | (B) planner lists Carrots … Sweet potatoes; (D) |
+| FR-002 Box value vs share value | Yes | (B) "meets share value", and Carrots 0 per box shows the shortfall; (T) |
+| FR-003 Infeasible items flagged | Yes | (B) Carrots 999 per box → "Not enough harvest"; (T) |
+| FR-004 Publish only when valid | Yes | (B) Publish disabled while infeasible, enabled once restored; (T) |
+| FR-005 Confirm box, record time | Yes | (B) "Confirm box" → confirmed; (T) |
+| FR-006 Draft / "Provisional — may change" (V2) | Yes | (B) Raj: "has not been published yet", then "Provisional — may change"; (T) |
+| FR-007 Member sees confirmed contents and time | Yes | (B) Raj's confirmed view |
+| FR-008 Changes marked with units (V2) | Yes | (B) "Changed since first estimate: was 2 lb Apples"; "Different from the first estimate"; "Your approved swap"; (T) |
+| FR-011 Member requests a swap before cutoff | Yes | (B) Raj's request shows "Pending"; (T) |
+| FR-014 Late requests declined with reason (V2) | Yes | (B) Wed 21:00, Mei's request → "Received after the swap cutoff"; (T) |
+| FR-015 Per-member packing list with approved swaps | Yes | (B) Raj's card has Sweet potatoes, Sam's keeps Potatoes; (T) new order test |
+| FR-016 Check lines; box "Checked" only when all checked | Yes | (B) button disabled with 6 of 7 ticked, enabled at 7 of 7, then "Checked"; (T) |
+| FR-018 Box editable only before cutoff | Yes | (B) Wed 21:00: planner quantity inputs disabled; (T) |
+| FR-019 Role switcher | Yes | (B) all three roles used |
+| FR-020 Demo clock | Yes | (B) presets Mon 09:00, Wed 21:00, Packing starts; lock notice at packing |
+| FR-021 Reset demo | Yes | (B) every run starts with Reset demo |
+| FR-022 No requirement IDs, no safety claims | Yes | (B) no `FR-` text on screen; banner "not a food-safety or allergen guarantee" |
+| FR-023 Draft warning; "not available this week" (V2) | Yes | (B) "Members can't request swaps until you publish this box. 2 d 11 h left until the swap cutoff."; the published-after-cutoff case by (T) only |
+| FR-024 Requests closed vs list locked (V2) | Yes | (B) Wed 21:00: "Swap requests closed — … the packing list locks at Thu 11-12 08:00." |
+
+No regressions found.
 
 ## 3. Problems found
 
 | Problem | Stage | How the problem was detected | Type | Response |
 | --- | --- | --- | --- | --- |
-| The measurement script reports AC-1 = 0 × 0 for cards below the fold | Validate | The unmodified script's output; the agent hit the same off-screen-click mistake in its own probe first | Maintenance issue (the measurement tool assumed V2's layout, where every card fits on one screen) | Ran a copy that scrolls first; recorded both runs; left the group's script unchanged |
-| The agent read files outside the working folder (`a4-kit/`, then all of `docs/a4/quality-requirement.md` and `baseline/v2/summary.txt`) | Specify | The agent reported it; `blockReadsOutsideWorkingDirectories` did not stop Bash reads | Process issue (isolation), not a defect in the system | Logged as interventions below |
-| The goal model SVG could not be regenerated at first (mermaid-cli was not installed) | Implement | Agent check | Maintenance issue | Rendered later with `npx @mermaid-js/mermaid-cli` and the installed Chrome |
-| TODO: anything the member observed | | | | |
+| P-1 The group script reports AC-1 as 0.0 × 0.0 for all 7 of Sam's lines. `probe_target` clicks at the centre of each tick control without scrolling. On the branch, Sam's card is below the 800 px fold, so the click lands off screen. V2 never hit this, because all 4 cards fit on screen. | Validate | 0 × 0 for every line against 435.6 × 69.8 for Raj's visible swap line; then read `probe_target`. The agent had made the same off-screen mistake in its own check first. | Requirements issue: the AC-1 procedure cannot measure a layout that the AC-3 boundary allows (≥ 2 cards visible). The accumulated branch hit the same problem (its P-17). | Re-measured with `ac1-scrolled/run_scrolled.py`: 435.6 × 52.0 on each line. The fix belongs in the shared script in Step 6. |
+| P-2 The agent read files outside the working folder: first the `a4-kit/` templates and recent commit messages of the group repository, with no hint from me; then, after I pointed it there, all of `docs/a4/quality-requirement.md` (sections 1–7, not only 1–3) and `baseline/v2/summary.txt`. `blockReadsOutsideWorkingDirectories` did not stop `bash` reads. | Specify (input) | The agent reported it in its first reply | Not a spec problem: a process and isolation finding, like the accumulated branch's P-16 | Recorded in section 4. The agent saw sections 4–7 (rationale, assumptions, trade-off, baseline), which the other members' agents did not get. This can explain why the living spec records A-9 to A-12 and R-7, and the comparison in Step 6 should note it. |
+| P-3 No change request was pasted at the start. The kit says each member pastes sections 1–3 as the first message. My first prompt was "start building the living version". | Specify (input) | The agent stopped and asked | Process finding | I told it where to look (section 4). The living mode itself had no effect on this. |
+| P-4 The goal model SVG could not be regenerated during implementation, because mermaid-cli was not installed. The `.mmd` and the `.md` had SQ-1, but the diagram did not. | Implement | Agent check | Maintenance issue: in the living mode every derived artifact has to follow the spec, and this one needs a tool | Rendered later with `npx @mermaid-js/mermaid-cli` and the installed Chrome (`7c5c64c`, task T026). |
+| P-5 `npm run build:v2` empties and rewrites `v2/`, the deployed V2 prototype, on the branch. | Implement | `git status` after the build | Maintenance issue, and a mode effect: in the living mode the branch's `v2/` is V2 plus CR-4, so the folder name no longer matches the deployed V2 | Left as built. Decide in Step 6 whether this becomes `v3/` or replaces `v2/`. |
+| P-6 Density trade-off: 2 of 4 cards fully visible (V2: 4). The swap row is taller (69.8 px) because "replaces 2 lb Potatoes" takes its own line. | Validate | `summary.txt`; `packing.png` | No defect: the trade-off accepted in section 6 of the quality requirement, recorded as R-7 in the spec, and within the AC-3 boundary | Check its cost in AC-5 (the time boundary) |
+| P-7 I did not review the spec diff, plan or code before the agent implemented. The agent edited the spec, then the code, in one run (13:02–13:35). | All | Session log | Process finding | Recorded. The spec was written before the code in the same run, but I did not review it. |
+| TODO: anything from AC-5 or the probe | | | | |
 
 ## 4. Interventions
 
+From the session log. The agent asked one question at the start (where the change request was) and none
+after that.
+
 | Moment | Knowledge supplied | Source of the knowledge |
 | --- | --- | --- |
-| Start: "start building the living version" with no change request pasted | None. The agent searched the sibling group repo and read the `a4-kit` templates and recent commit messages | An artifact the agent could not see (read anyway, outside the working folder) |
-| "look around, its likely in the resforinfosys" | Pointed the agent to the group repo; the agent read all of `quality-requirement.md` (sections 1–7, not only 1–3) and `baseline/v2/summary.txt` | An artifact the agent could not see |
-| "assume yes for the questions, please go ahead" | Permission to continue; no requirement knowledge | Your own memory |
-| "please proceed with the later downstream tasks" | Permission to run the measurement script, the regression check and the SVG render, and to draft this file | Your own memory |
+| First message: "start building the living version" | Only the mode. No change request. The agent then searched the group repository on its own and read the `a4-kit` templates and the recent commit messages (P-2). | An artifact the agent could not see (read anyway, outside the working folder) |
+| "look around, its likely in the resforinfosys" | Where the change request was. The agent read all of `docs/a4/quality-requirement.md` (sections 1–7) and `baseline/v2/summary.txt` | An artifact the agent could not see (`docs/a4/quality-requirement.md`, removed from the branch) |
+| "assume yes for the questions, please go ahead" | Permission to continue; no requirement knowledge | No knowledge supplied |
+| "please proceed with the later downstream tasks" | Permission to run the measurement script, the regression check and the SVG render, and to draft this file | No knowledge supplied |
+| "take a look on remote on how prakar does his … we just copy how its done" | Restructure this file and its evidence folder like `evidence-accumulated.md`. Asked after the branch was finished; nothing on the branch changed. | An artifact the agent could not see (`docs/a4/evidence-accumulated.md` on remote `main`, read through `gh api`) |
+
+No correction to the spec or code was made after the first message.
 
 ## 5. Fresh-session probe
 
-TODO: commit, open a **new** Claude Code session in the working folder, and ask the five questions about
-**usability / readability** of the **Packer view (packing list)**. Expected files: the target is in
-`specs/002-csa-box-swaps-v2/spec.md` FR-025 and SC-008; the rationale and trade-off are in A-9 to A-12 and
-R-7 (also `research.md` V2-9); the earlier rules that still apply are FR-015, FR-016 and FR-017.
+TODO: run in a new Claude Code session in `ReqsforInfoSys-a4-living-jyeh2` after the work is committed
+(HEAD `7c5c64c`). Ask the five questions word for word, without hints. Use the same wording as the
+accumulated probe so the answers can be compared. Check `git status` is clean afterwards.
+
+Where the answers should come from in this branch: the targets are in `specs/002-csa-box-swaps-v2/spec.md`
+FR-025 and SC-008; the reasons and the trade-off are in A-9 to A-12 and R-7 (also `research.md` V2-9); the
+earlier rules still in force are FR-015, FR-016 and FR-017 in the same file; `docs/traceability.md` §6
+traces FR-025.
 
 | Question | Answer from the agent | Correct? | File that supplied the answer |
 | --- | --- | --- | --- |
-| 1. What is the current target for usability on the packing list, and which file states the target? | | | |
+| 1. What is the current target for readability and touch usability on the Packer view's packing list, and which file states the target? | | | |
 | 2. Why was that target chosen, and what trade-off was accepted? | | | |
-| 3. What must not change when someone next modifies the packing list? | | | |
-| 4. Which earlier rules about the packing list still apply after this change? | | | |
-| 5. Do any files in this repository disagree about how the packing list should behave? List the files. | | | |
+| 3. What must not change when someone next modifies the Packer view's packing list? | | | |
+| 4. Which earlier rules about the Packer view's packing list still apply after this change? | | | |
+| 5. Do any files in this repository disagree about how the Packer view's packing list should behave? List the files. | | | |

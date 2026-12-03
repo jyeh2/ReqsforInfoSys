@@ -1,0 +1,14 @@
+{
+  "lines_moved_on_tick": false,
+  "order_changed_on_tick": false,
+  "one_tap_unticks": true,
+  "min_contrast": {
+    "ticked item": 13.42,
+    "ticked status": 13.42,
+    "unticked item": 15.76,
+    "unticked status": 5.57,
+    "swap marker": 10.39,
+    "replaced item": 15.76
+  },
+  "all_contrast_at_least_4_5": true
+}

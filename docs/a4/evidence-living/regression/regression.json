@@ -1,0 +1,121 @@
+{
+  "url": "http://localhost:5173/ReqsforInfoSys/v2/",
+  "viewport": "1280x800",
+  "results": [
+    {
+      "requirement": "FR-021 Reset demo",
+      "result": "PASS",
+      "note": "every run starts with Reset demo"
+    },
+    {
+      "requirement": "FR-001 Harvest items listed",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-023 Draft warning",
+      "result": "PASS",
+      "note": "Members can't request swaps until you publish this box. 2 d 11 h left until the swap cutoff."
+    },
+    {
+      "requirement": "FR-002 Value vs share value",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-003 Infeasible item flagged",
+      "result": "PASS",
+      "note": "Carrots 999 per box"
+    },
+    {
+      "requirement": "FR-004 Publish blocked when invalid",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-002 Shortfall shown",
+      "result": "PASS",
+      "note": "Carrots 0 per box"
+    },
+    {
+      "requirement": "FR-004 Publish allowed when valid",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-006 Draft: not published",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-006 Provisional label",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-008 Estimate change marked",
+      "result": "PASS",
+      "note": "Changed since first estimate: was 2 lb Apples"
+    },
+    {
+      "requirement": "FR-011 Request before cutoff",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-005 Confirm box",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-007 Confirmed contents",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-008 Summary and approved swap",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-024 Requests closed vs list locked",
+      "result": "PASS",
+      "note": "Swap requests closed \u2014 the farm is finishing decisions on earlier requests; the packing list locks at Thu 11-12 08:00. Requests submitted now will be declined."
+    },
+    {
+      "requirement": "FR-018 Edits blocked after cutoff",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-014 Late request declined with reason",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-015 Packing list with approved swap",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-016 Checked only when all lines ticked",
+      "result": "PASS",
+      "note": "disabled with 6 of 7 ticked: True; enabled at all: True"
+    },
+    {
+      "requirement": "FR-020 Demo clock / FR-017 lock notice",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-019 Role switcher",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "requirement": "FR-022 No requirement IDs, no safety claims",
+      "result": "PASS",
+      "note": ""
+    }
+  ]
+}
