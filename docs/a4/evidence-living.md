@@ -185,7 +185,6 @@ after that.
 | "assume yes for the questions, please go ahead" | Permission to continue; no requirement knowledge | No knowledge supplied |
 | "please proceed with the later downstream tasks" | Permission to run the measurement script, the regression check and the SVG render, and to draft this file | No knowledge supplied |
 | "take a look on remote on how prakar does his … we just copy how its done" | Restructure this file and its evidence folder like `evidence-accumulated.md`. Asked after the branch was finished; nothing on the branch changed. | An artifact the agent could not see (`docs/a4/evidence-accumulated.md` on remote `main`, read through `gh api`) |
-
 | "use the shell" (Step 5, after the work) | Permission to edit this file in the group repository with shell commands, because the Read tool is blocked outside the working folder. The AC-5 data came from my own run notes. | Your own memory (the AC-5 run notes) |
 
 No correction to the spec or code was made after the first message.
