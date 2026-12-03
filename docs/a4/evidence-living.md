@@ -9,7 +9,7 @@
 - **Branch:** `a4-living-jyeh2` (working folder `ReqsforInfoSys-a4-living-jyeh2`)
 - **Claude Code model:** Opus 5.5 (`claude-opus-5-5`). The session log records `claude-opus-5-5` on every
   assistant turn. TODO: confirm against `/status`.
-- **Effort level:** TODO: the level shown by `/effort`.
+- **Effort level:** medium, the same as the accumulated run.
 - **Time spent:** all on 2026-12-03 local time, from the session log and the commits:
   - Implementation (orientation, spec edits, code, own checks, first commit): about 33 min (13:02–13:35,
     commit `7340ce6`).
