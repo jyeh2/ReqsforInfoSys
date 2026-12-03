@@ -20,6 +20,11 @@ evaluation (`docs/traceability.md`):
 - **Approved swaps (O-10):** always marked, whenever they were approved.
 - **Defect fixes (O-7, O-8, O-9):** no requirement IDs in the UI, units in change markers, and status
   messages that stay current.
+- **[CR-4] Packer readability (FR-025):** in the Packer view only, each line becomes one 52 px tall tap
+  target (28 px checkbox inside), item text is 18 px, a ticked line shows "✓ Packed" in place of "To pack"
+  and strikes through the item text, a swap line starts with a bordered "SWAP" marker at item size and
+  names the replaced item ("replaces 2 lb Potatoes"), and the box button is full width and 48 px tall.
+  Cards go to two per row. No domain rule, state or other view changes (V2-9).
 
 V2 is built to `v2/` and served at `https://jyeh2.github.io/ReqsforInfoSys/v2/`. `v1/` is not touched.
 
@@ -40,10 +45,15 @@ the same origin do not share state
 
 **Performance Goals**: Not a concern at prototype scale
 
+**[CR-4] Usability targets**: Packer view on a 1280 × 800 touch screen: tap targets ≥ 48 × 48 CSS px,
+item text 18 px, 2 non-color ticked cues, 0 axe WCAG 2.2 A/AA violations, ≥ 2 cards fully visible
+(FR-025, SC-008)
+
 **Constraints**: `v1/` build output and the `v1` tag must stay unchanged; V2 builds with
 `APP_VERSION=v2`
 
-**Scale/Scope**: Same 4 screens. The changes touch `schedule.ts`, `memberBox.ts`, `swaps.ts`,
+**Scale/Scope**: Same 4 screens. **[CR-4]** adds `PackingView.tsx` and the packer rules in `styles.css`.
+The V2 changes touch `schedule.ts`, `memberBox.ts`, `swaps.ts`,
 `reducer.ts`, `types.ts`, `PlannerView.tsx`, `MemberView.tsx`, `CutoffNotice.tsx` and `Header.tsx`
 
 ## Constitution Check
@@ -59,6 +69,7 @@ the same origin do not share state
 | V. Assumptions explicit | A-1 updated with evidence; D-2 still labeled provisional | PASS |
 | VI. Simplicity | Same static stack; second deployment slot `v2/` | PASS |
 | VII. Honest claims | Cutoff still labeled provisional; no safety claims | PASS |
+| **[CR-4]** I–V | FR-025 cites SG-15/SG-14 and A4-CR-4; analyst assumptions A-9 to A-12 recorded; trade-off R-7 recorded; no new goal, only a quality of SG-15 | PASS |
 
 **Post-design re-check**: PASS.
 
@@ -94,7 +105,9 @@ frontend/src/
     ├── Header.tsx       # V2: presets around the new cutoff
     ├── CutoffNotice.tsx # V2: D-2 + three proposals
     ├── PlannerView.tsx  # V2: draft warning (FR-023)
-    └── MemberView.tsx   # V2: estimate markers, summary, closed vs locked, live status message
+    ├── MemberView.tsx   # V2: estimate markers, summary, closed vs locked, live status message
+    └── PackingView.tsx  # CR-4: whole-line tap targets, "Packed"/"To pack" + strike-through, SWAP marker (FR-025)
+frontend/src/styles.css  # CR-4: .pack-* rules (Packer view only)
 
 v2/                      # V2 build output (new); v1/ unchanged
 ```

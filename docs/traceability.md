@@ -129,3 +129,22 @@ tests. Only rows whose status changed are listed; all other rows in §1 are unch
 **Observation status after V2**: resolved O-1, O-3, O-7, O-8, O-9, O-10. **Improved but still open: O-2**
 (evidence-based D-2 adopted; needs Lucia/Hank confirmation). Deferred, still recorded: O-4, O-5, O-6,
 O-11, O-12.
+
+## 6. Change request A4-CR-4: packer readability
+
+**Source**: A4-CR-4, Hank (farm owner): "The packing list has to be readable and usable for everybody on
+the crew." Reason: packers who cannot read the list skip or double-pack lines, so an approved swap can
+miss the member's box. Spec: FR-025, US4 scenarios 5–7, SC-008, A-9 to A-12, R-7.
+
+| Requirement | Evidence | Goal | Code / Implementation | Status |
+|---|---|---|---|---|
+| **FR-025** (new) Packer view: whole-line tap targets ≥ 48 px, box buttons ≥ 48 px, "Packed" + strike-through when ticked, item text 18 px, "SWAP" marker before the item at item size with the replaced item named | A4-CR-4 (Hank); T3/Lucia:86, T3/Lucia:90 (phone or tablet); T1/Lucia:62 (missed swap) | SQ-1 → SG-15, SG-14 | `components/PackingView.tsx`; `.pack-*` in `styles.css`; `domain/packing.test.ts` (order boundary) | — → **Fully satisfied** for AC-1 to AC-4 in the agent's own check (see below); SC-008 (gloved packing test) not yet run |
+| FR-015, FR-016, FR-017 | (see §1) | SG-14, SG-15, SG-17 | `domain/packing.ts` unchanged | Unchanged; tests still pass |
+
+Agent's own check at 1280 × 800 (Playwright with Chrome, after the steps in quickstart step 10; to be repeated
+by a teammate with the group's measurement script): every line 435 × 52 px and a tap at each edge ticks
+only that line, gaps between lines tick nothing; box buttons 435 × 48 px; item text 18 px on all 28 lines;
+ticked lines show "Packed" (bold, with ✓) and strike-through, unticked "To pack"; Raj's swap line reads
+"SWAP · 2 lb Sweet potatoes · replaces 2 lb Potatoes", marker 18 px and left of the item; lines do not
+move when ticked; 2 of 4 cards fully visible (V2: 4 of 4, accepted trade-off R-7); axe WCAG 2.2 A/AA: 0
+violations.

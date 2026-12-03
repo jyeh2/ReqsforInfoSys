@@ -30,3 +30,9 @@ Start with **Reset demo**. Clock: Mon 09:00.
 8. Reset; clock **Wed 21:00**; Lucia publishes a Draft → member sees "Swap requests were not
    available this week". → FR-023 edge case
 9. V1 regression: packing, late handling and Checked behave as in V1 quickstart steps 9–10.
+10. **[CR-4] Packer readability** (FR-025): Reset; Lucia publishes; Raj requests Potatoes → Sweet potatoes;
+    Lucia approves and confirms; open **Packer** at 1280 × 800. Raj's swap line starts with "SWAP", then
+    "2 lb Sweet potatoes", then "replaces 2 lb Potatoes". Tap anywhere on a line (also its far edge): only
+    that line ticks, shows "✓ Packed" and is struck through; tap again to untick. Lines do not move. "Mark
+    box checked" stays disabled until every line is ticked. In grayscale, ticked and unticked lines are
+    still easy to tell apart. At least 2 cards are fully visible without scrolling.

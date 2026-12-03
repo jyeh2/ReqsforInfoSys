@@ -31,4 +31,13 @@ Changes from V1 are marked **[V2]**. User-facing text never shows requirement ID
 - **[V2]** The submit confirmation shows the request's current status.
 - My requests: list with status.
 
-## Packer: Packing (FR-015 to FR-017): unchanged
+## Packer: Packing (FR-015 to FR-017, **[CR-4]** FR-025)
+- Before confirmation: "Packing lists are available after the box is confirmed." During packing: lists
+  locked notice (unchanged).
+- One card per member, two per row at 1280 px; lines in plan order (unchanged).
+- **[CR-4]** Each line is one tap target (≥ 48 px tall, whole width of the card): checkbox, then for a swap
+  a bordered "SWAP" marker at item size, then "<qty unit item>" at 18 px; a swap line adds "replaces <qty
+  unit item>" (16 px); a status slot on the right reads "To pack", or "✓ Packed" (bold) once ticked, and the
+  item text is struck through. Tapping a ticked line unticks it. Lines never move when ticked.
+- **[CR-4]** "Mark box checked" / "Unmark box": full card width, ≥ 48 px tall; disabled until every line is
+  ticked (FR-016, unchanged rule). A checked box shows the "Checked" badge (unchanged).

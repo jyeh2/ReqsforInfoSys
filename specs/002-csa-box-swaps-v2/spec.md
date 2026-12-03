@@ -4,7 +4,9 @@
 
 **Created**: 2026-11-08
 
-**Status**: V2 draft — revised from V1 using the Step 4 evaluation ([`docs/traceability.md`](../../docs/traceability.md))
+**Status**: V2 draft, revised from V1 using the Step 4 evaluation ([`docs/traceability.md`](../../docs/traceability.md)).
+Updated 2026-12-03 for change request **A4-CR-4** (Hank: packing list readable and usable by the whole crew). This file
+is the living spec: it states the current intended behavior, and text added for CR-4 is marked **[CR-4]**.
 
 **Input**: User description: "CSA weekly box planning and member swap prototype (V1), implementing the
 sprint goal model in docs/goalmodel/goal-model.md (SG-1 subtree). Lucia plans boxes from mock harvest
@@ -30,6 +32,7 @@ marked **[V2]** and cites the V1 observation (O-x) that motivated it.
 | A swap approved before confirmation is marked as the member's approved swap (decided in Clarifications). | O-10 | FR-008 |
 | Status messages always reflect the current status. | O-9 | FR-013 |
 | No internal requirement IDs in user-facing text. | O-7 | FR-022 |
+| **[CR-4]** The Packer view is readable and usable with gloves and without telling colors apart: large tap targets, a ticked cue that is not the checkbox and not color, a large "Swap" marker before the item, item text 18 px. Lines, order and packing rules unchanged. | A4-CR-4 (Hank) | FR-025 (new), US4, SC-008 (new), A-9 to A-12, R-7 |
 
 Deferred to a later version (recorded, not built): decline reasons and alternatives (O-5), pre-packing
 warning for pending requests (O-6), swap value impact (O-12), substitute quantity rule (O-4), standing
@@ -159,7 +162,10 @@ decline; switch back and see the status. Move the demo clock past the cutoff and
 ### User Story 4 - Packers pack each box from the current list (Priority: P2)
 
 The packing crew sees one packing list per member that includes the confirmed contents plus that
-member's approved swaps. They check off each item and mark the box as checked.
+member's approved swaps. They check off each item and mark the box as checked. **[CR-4]** The crew works
+from a tablet in the shed, often wearing gloves, and some packers cannot tell colors apart. Every packer
+must be able to see which lines are already ticked and which lines are swaps, and tick a line with a
+gloved finger (Hank, A4-CR-4).
 
 **Why this priority**: Core (SG-13). An approved swap has value only if it reaches the physical box
 (dependency SG-11 → SG-14 → SG-15).
@@ -178,6 +184,15 @@ member's list includes the substitute; check all items and mark the box done.
    late or new request changes it. (FR-014, FR-017)
 4. **Given** the box is not yet confirmed, **When** a packer opens packing, **Then** they see that
    packing lists are not available until the box is confirmed. (FR-015)
+5. **[CR-4]** **Given** a confirmed box on a 1280 × 800 touch screen, **When** the packer taps anywhere on
+   a line, **Then** that line (and no other) is ticked, and every line and box button is at least 48 × 48
+   CSS px. Tapping a ticked line again unticks it. (FR-025, FR-016)
+6. **[CR-4]** **Given** a packer ticks a line, **When** they look at the list in grayscale, **Then** the
+   ticked line shows the word "Packed" and its item text is struck through, while unticked lines show
+   "To pack"; no line moves or changes order. (FR-025)
+7. **[CR-4]** **Given** member M has an approved swap, **When** the packer reads M's list, **Then** the
+   swap line starts with a "Swap" marker at least as large as the item text, followed by the substitute,
+   and names the item it replaces. (FR-025, FR-015)
 
 ---
 
@@ -266,6 +281,16 @@ member's list includes the substitute; check all items and mark the box done.
   lines.
 - **FR-016** [SG-15]: Packers MUST be able to check off each item and mark a box "Checked" only
   when all items are checked.
+- **FR-025** [SG-15, SG-14] **[CR-4]**: On a 1280 × 800 CSS px touch screen, the Packer view MUST:
+  (a) make the whole line the tap target for its tick control, with each line and each box button
+  ("Mark box checked", "Unmark box") at least 44 × 44 CSS px (target 48 × 48), and a tap on a ticked line
+  MUST untick it; (b) show whether a line is ticked with at least one cue other than the checkbox that does
+  not depend on color (target two: the status text "Packed" in place of "To pack", and strike-through of
+  the item text), keeping text contrast of at least 4.5:1 and without moving or reordering lines; (c) show
+  item text at 16 px or larger (target 18 px); (d) mark each swap line with a text marker containing the
+  word "Swap", at least as large as the item text and placed before the item name, and name the replaced
+  item on the same line. The lines on each list, their order, and FR-015, FR-016 and FR-017 MUST NOT
+  change, and at least 2 member cards MUST be fully visible at 1280 × 800 without scrolling.
 - **FR-017** [SG-17, SG-15]: When packing starts, the packing lists MUST be locked: requests still
   pending become "Not reviewed before packing", and no request, edit or approval changes a list
   after that point.
@@ -327,6 +352,10 @@ These are preserved from the goal model; they are not removed from scope.
 - **R-6 — Late requests vs packing (conflict)**: late requests are declined with a reason and
   never alter a locked list (FR-014, FR-017). **[V2]** "Requests closed" (cutoff) and "list locked"
   (packing start) are distinct moments (FR-024).
+- **[CR-4] R-7 — Packer readability vs density (trade-off)**: larger lines and text make each card
+  taller, so the packer sees fewer lines at once, and the Packer view looks different from the other views.
+  Accepted because a missed or double-packed swap costs more than scrolling (A4-CR-4; T1/Lucia:62). Bounded
+  by FR-025 (at least 2 cards fully visible) and SC-008 (at most 20% slower).
 - **Dependencies**: SG-2 → SG-5 (plan before preview); SG-10 → SG-11 (approved choices before
   approval); SG-11 → SG-14 → SG-15 (approved swaps reach the checked packing list).
 
@@ -349,10 +378,13 @@ real authentication; multiple weeks or history.
 - **SC-004**: 100% of approved swaps appear on that member's packing list; 0 declined, late or
   unreviewed requests appear on any packing list.
 - **SC-005**: 100% of swap requests submitted at or after the displayed cutoff are recorded as Declined with a reason; 0 change a box.
-- **SC-006**: Every functional requirement FR-001–FR-018, FR-023 and FR-024 can be traced to an SG
+- **SC-006**: Every functional requirement FR-001–FR-018 and FR-023–FR-025 can be traced to an SG
   goal and demonstrated through at least one acceptance scenario.
 - **SC-007** **[V2]**: In a walkthrough, a member can identify 100% of changes made to the provisional
   estimate since it was first published.
+- **SC-008** **[CR-4]**: A packer wearing work gloves ticks all lines of 4 boxes and marks each box checked
+  with 0 errors left at the end and at most 2 wrong taps per run (target 0), and the median time is no more
+  than 20% above the V2 median. The Packer view has 0 WCAG 2.2 A/AA violations in an automated audit.
 
 ## Assumptions
 
@@ -372,5 +404,12 @@ real authentication; multiple weeks or history.
   moved and members get no swaps that week. No stakeholder stated this; Raj may object (T2/Raj:91,
   T1/Raj:21), and Lucia's process assumes members can swap after she sends the contents (T3/Lucia:41).
   To be confirmed with stakeholders.
+- **A-9** (analyst, CR-4): a 1280 × 800 CSS px touch viewport stands for the shed tablet (Hank names a
+  tablet; Lucia wants lists usable "on a phone or tablet", T3/Lucia:86, T3/Lucia:90).
+- **A-10** (analyst, CR-4): gloved fingers need tap targets of at least 44 px (WCAG 2.2 SC 2.5.5) and
+  ideally 48 px; item text of 18 px is readable at arm's length.
+- **A-11** (analyst, CR-4): a grayscale view is a fair test for packers who cannot tell colors apart.
+- **A-12** (analyst, CR-4): packing may take up to 20% longer than in V2, because a missed swap costs more
+  than a slower tick (T1/Lucia:62). To be confirmed with Lucia.
 - **Dependency**: goal model `docs/goalmodel/goal-model.md` (SG IDs, crosswalk, C-1, D-2); V1
   evaluation `docs/traceability.md` (O-1 to O-12).

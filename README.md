@@ -30,6 +30,7 @@ Supporting documents:
 | Spec Kit artifacts | [`specs/001-csa-box-swaps/`](specs/001-csa-box-swaps/) | [`specs/002-csa-box-swaps-v2/`](specs/002-csa-box-swaps-v2/) |
 | Swap cutoff | D-1: earlier of two proposals → Wed 08:00 | D-2: Wednesday evening (Hank) → 20:00 assumed; still provisional |
 | Key change | — | Members see changes to the provisional estimate; "requests closed" is separate from "list locked"; Lucia is warned to publish before the cutoff |
+| A4-CR-4 (living spec) | — | Packer view readable with gloves and without color: whole-line tap targets, "Packed" + strike-through, "SWAP" marker, 18 px text (FR-025, edited into the V2 spec) |
 
 To try either prototype, use the **role switcher** (Lucia, member or packer) and the **demo clock** in
 the header. Use **Reset demo** to start over. All data is mock data.

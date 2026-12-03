@@ -57,9 +57,22 @@ existing tests). Paths are relative to `frontend/src/` unless stated.
 - [X] T019 Walk through specs/002-csa-box-swaps-v2/quickstart.md on the local build and fix defects against the spec
 - [X] T020 Commit v2/ build, tag `v2`, create `v2` branch, push; verify https://jyeh2.github.io/ReqsforInfoSys/v2/ and that /v1/ is unchanged
 
+## Phase 8: Change request A4-CR-4 — Packer readability (FR-025)
+
+**Independent test**: at 1280 × 800, every packing line and box button is ≥ 48 × 48 px and a tap anywhere
+on a line ticks only that line; ticked lines show "Packed" and strike-through; Raj's swap line starts
+with "SWAP" at item size and says "replaces 2 lb Potatoes"; item text is 18 px; ≥ 2 cards fully visible.
+
+- [X] T021 [US4] Update spec.md (FR-025, US4 scenarios 5–7, SC-008, A-9 to A-12, R-7), plan.md, research.md (V2-9), contracts/ui.md, quickstart.md (step 10), docs/traceability.md §6 and docs/goalmodel/goal-model.md (SQ-1) for CR-4
+- [X] T022 [US4] In components/PackingView.tsx render each line as a `label.pack-line` holding the checkbox, an optional "Swap" marker before the item, the item text, "replaces <qty unit item>" for swaps (`formatQty`), and a status slot "Packed"/"To pack"; full-width box button (FR-025)
+- [X] T023 [P] [US4] In styles.css add `.pack-*` rules: line min-height 52 px, 28 px checkbox, 18 px item and marker text, bordered uppercase marker, strike-through + bold "✓ Packed" when ticked, fixed-width status slot so lines never move, 48 px box button, `minmax(340px, 1fr)` cards (FR-025)
+- [X] T024 [P] [US4] Add domain/packing.test.ts case: the swap keeps the original line position and every other line keeps plan order (FR-025 boundary, FR-015)
+- [X] T025 Run `npm test`, `npx tsc --noEmit`; check the Packer view at 1280 × 800 (tap areas, font sizes, cues, marker position, cards visible, axe audit, light and dark); `npm run build:v2`
+
 ## Dependencies
 
 - Phase 2 (T002–T005) blocks all stories. US2 (T008) depends on T002/T005. US3 depends on T003.
+- Phase 8 (CR-4) touches only PackingView.tsx, styles.css and packing.test.ts; it depends on no other phase.
 - US1, US2 and US3 touch different files except MemberView.tsx (T010, T013, T014). Do those in order.
 
 ## Parallel examples

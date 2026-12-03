@@ -23,4 +23,13 @@ describe('packing (FR-015, FR-016)', () => {
     s.packingChecks.raj = s.plan.lines.map((l) => l.itemId);
     expect(isBoxChecked(s, 'raj')).toBe(true);
   });
+  it('FR-025 boundary: a swap keeps the line in the original position and the order of the plan', () => {
+    const s = confirmedState();
+    s.requests = [req({ status: 'approved' })];
+    const list = packingList(s, 'raj')!;
+    expect(list).toHaveLength(s.plan.lines.length);
+    const i = s.plan.lines.findIndex((l) => l.itemId === 'potatoes');
+    expect(list[i]).toMatchObject({ itemId: 'sweetpotatoes', swappedFrom: 'potatoes' });
+    list.forEach((l, j) => { if (j !== i) expect(l.itemId).toBe(s.plan.lines[j].itemId); });
+  });
 });
