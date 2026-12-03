@@ -68,6 +68,7 @@ with "SWAP" at item size and says "replaces 2 lb Potatoes"; item text is 18 px; 
 - [X] T023 [P] [US4] In styles.css add `.pack-*` rules: line min-height 52 px, 28 px checkbox, 18 px item and marker text, bordered uppercase marker, strike-through + bold "✓ Packed" when ticked, fixed-width status slot so lines never move, 48 px box button, `minmax(340px, 1fr)` cards (FR-025)
 - [X] T024 [P] [US4] Add domain/packing.test.ts case: the swap keeps the original line position and every other line keeps plan order (FR-025 boundary, FR-015)
 - [X] T025 Run `npm test`, `npx tsc --noEmit`; check the Packer view at 1280 × 800 (tap areas, font sizes, cues, marker position, cards visible, axe audit, light and dark); `npm run build:v2`
+- [X] T026 Regenerate docs/goalmodel/goal_model_sprint.svg from goal_model_sprint.mmd (mermaid-cli) so the diagram shows SQ-1
 
 ## Dependencies
 

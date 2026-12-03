@@ -6,8 +6,6 @@
 
 ![V2 sprint goal model](goal_model_sprint.svg)
 
-*The SVG predates CR-4: softgoal SQ-1 is in `goal_model_sprint.mmd` and §7 but not yet in the rendered diagram. Regenerate it from the `.mmd` file.*
-
 ## 1. System boundary and selected goals
 
 Our prototype (V1 and V2) covers **weekly CSA box planning, informing members, processing restricted substitutions, and updating the packing checklist**. The four main goals are:
