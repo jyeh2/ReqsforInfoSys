@@ -1,0 +1,1367 @@
+{
+  "viewport": {
+    "w": 1280,
+    "h": 800
+  },
+  "cards": [
+    {
+      "name": "Raj",
+      "height": 490,
+      "fullyVisible": true,
+      "cardStyle": {
+        "color": "rgb(31, 36, 33)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "textDecorationLine": "none",
+        "fontWeight": "400",
+        "opacity": "1",
+        "fontStyle": "normal",
+        "borderLeftWidth": "1px",
+        "borderLeftStyle": "solid"
+      },
+      "cardText": "Raj 1 bunch Carrots \u2713 Packed 1 bunch Kale \u2713 Packed 1 bag Salad mix Swap for Potatoes: 2 lb Sweet potatoes 1 each Winter squash 2 lb Apples 1 head Garlic Mark box checked",
+      "buttons": [
+        {
+          "text": "Mark box checked",
+          "x": 186,
+          "y": 661.4,
+          "w": 435,
+          "h": 48,
+          "r": 621,
+          "b": 709.4
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "lines": [
+        {
+          "text": "1 bunch Carrots \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 195,
+            "y": 288.6,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 312.6
+          },
+          "target": {
+            "x": 186,
+            "y": 276.6,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 324.6
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bunch Kale \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 195,
+            "y": 340.6,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 364.6
+          },
+          "target": {
+            "x": 186,
+            "y": 328.6,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 376.6
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bag Salad mix",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 392.6,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 416.6
+          },
+          "target": {
+            "x": 186,
+            "y": 380.6,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 428.6
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "Swap for Potatoes: 2 lb Sweet potatoes",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 453,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 477
+          },
+          "target": {
+            "x": 186,
+            "y": 432.6,
+            "w": 435,
+            "h": 64.8,
+            "r": 621,
+            "b": 497.4
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": {
+            "fontPx": 18,
+            "text": "Swap for Potatoes:",
+            "beforeItemName": false,
+            "rows": 3
+          }
+        },
+        {
+          "text": "1 each Winter squash",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 513.4,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 537.4
+          },
+          "target": {
+            "x": 186,
+            "y": 501.4,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 549.4
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Apples",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 565.4,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 589.4
+          },
+          "target": {
+            "x": 186,
+            "y": 553.4,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 601.4
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 head Garlic",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 617.4,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 641.4
+          },
+          "target": {
+            "x": 186,
+            "y": 605.4,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 653.4
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        }
+      ]
+    },
+    {
+      "name": "Mei",
+      "height": 490,
+      "fullyVisible": true,
+      "cardStyle": {
+        "color": "rgb(31, 36, 33)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "textDecorationLine": "none",
+        "fontWeight": "400",
+        "opacity": "1",
+        "fontStyle": "normal",
+        "borderLeftWidth": "1px",
+        "borderLeftStyle": "solid"
+      },
+      "cardText": "Mei Checked 1 bunch Carrots \u2713 Packed 1 bunch Kale \u2713 Packed 1 bag Salad mix \u2713 Packed 2 lb Potatoes \u2713 Packed 1 each Winter squash \u2713 Packed 2 lb Apples \u2713 Packed 1 head Garlic \u2713 Packed Unmark box",
+      "buttons": [
+        {
+          "text": "Unmark box",
+          "x": 659,
+          "y": 645.5,
+          "w": 435,
+          "h": 48,
+          "r": 1094,
+          "b": 693.5
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "lines": [
+        {
+          "text": "1 bunch Carrots \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 289.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 313.5
+          },
+          "target": {
+            "x": 659,
+            "y": 277.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 325.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bunch Kale \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 341.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 365.5
+          },
+          "target": {
+            "x": 659,
+            "y": 329.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 377.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bag Salad mix \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 393.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 417.5
+          },
+          "target": {
+            "x": 659,
+            "y": 381.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 429.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Potatoes \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 445.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 469.5
+          },
+          "target": {
+            "x": 659,
+            "y": 433.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 481.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 each Winter squash \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 497.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 521.5
+          },
+          "target": {
+            "x": 659,
+            "y": 485.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 533.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Apples \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 549.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 573.5
+          },
+          "target": {
+            "x": 659,
+            "y": 537.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 585.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 head Garlic \u2713 Packed",
+          "checked": true,
+          "checkbox": {
+            "x": 668,
+            "y": 601.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 625.5
+          },
+          "target": {
+            "x": 659,
+            "y": 589.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 637.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        }
+      ]
+    },
+    {
+      "name": "Sam",
+      "height": 473.2,
+      "fullyVisible": false,
+      "cardStyle": {
+        "color": "rgb(31, 36, 33)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "textDecorationLine": "none",
+        "fontWeight": "400",
+        "opacity": "1",
+        "fontStyle": "normal",
+        "borderLeftWidth": "1px",
+        "borderLeftStyle": "solid"
+      },
+      "cardText": "Sam 1 bunch Carrots 1 bunch Kale 1 bag Salad mix 2 lb Potatoes 1 each Winter squash 2 lb Apples 1 head Garlic Mark box checked",
+      "buttons": [
+        {
+          "text": "Mark box checked",
+          "x": 186,
+          "y": 1146.5,
+          "w": 435,
+          "h": 48,
+          "r": 621,
+          "b": 1194.5
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "lines": [
+        {
+          "text": "1 bunch Carrots",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 790.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 814.5
+          },
+          "target": {
+            "x": 186,
+            "y": 778.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 826.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bunch Kale",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 842.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 866.5
+          },
+          "target": {
+            "x": 186,
+            "y": 830.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 878.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bag Salad mix",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 894.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 918.5
+          },
+          "target": {
+            "x": 186,
+            "y": 882.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 930.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Potatoes",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 946.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 970.5
+          },
+          "target": {
+            "x": 186,
+            "y": 934.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 982.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 each Winter squash",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 998.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 1022.5
+          },
+          "target": {
+            "x": 186,
+            "y": 986.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 1034.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Apples",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 1050.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 1074.5
+          },
+          "target": {
+            "x": 186,
+            "y": 1038.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 1086.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 head Garlic",
+          "checked": false,
+          "checkbox": {
+            "x": 195,
+            "y": 1102.5,
+            "w": 24,
+            "h": 24,
+            "r": 219,
+            "b": 1126.5
+          },
+          "target": {
+            "x": 186,
+            "y": 1090.5,
+            "w": 435,
+            "h": 48,
+            "r": 621,
+            "b": 1138.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        }
+      ]
+    },
+    {
+      "name": "Dana",
+      "height": 473.2,
+      "fullyVisible": false,
+      "cardStyle": {
+        "color": "rgb(31, 36, 33)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "textDecorationLine": "none",
+        "fontWeight": "400",
+        "opacity": "1",
+        "fontStyle": "normal",
+        "borderLeftWidth": "1px",
+        "borderLeftStyle": "solid"
+      },
+      "cardText": "Dana 1 bunch Carrots 1 bunch Kale 1 bag Salad mix 2 lb Potatoes 1 each Winter squash 2 lb Apples 1 head Garlic Mark box checked",
+      "buttons": [
+        {
+          "text": "Mark box checked",
+          "x": 659,
+          "y": 1146.5,
+          "w": 435,
+          "h": 48,
+          "r": 1094,
+          "b": 1194.5
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "lines": [
+        {
+          "text": "1 bunch Carrots",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 790.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 814.5
+          },
+          "target": {
+            "x": 659,
+            "y": 778.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 826.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bunch Kale",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 842.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 866.5
+          },
+          "target": {
+            "x": 659,
+            "y": 830.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 878.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 bag Salad mix",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 894.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 918.5
+          },
+          "target": {
+            "x": 659,
+            "y": 882.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 930.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Potatoes",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 946.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 970.5
+          },
+          "target": {
+            "x": 659,
+            "y": 934.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 982.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 each Winter squash",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 998.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 1022.5
+          },
+          "target": {
+            "x": 659,
+            "y": 986.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 1034.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "2 lb Apples",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 1050.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 1074.5
+          },
+          "target": {
+            "x": 659,
+            "y": 1038.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 1086.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        },
+        {
+          "text": "1 head Garlic",
+          "checked": false,
+          "checkbox": {
+            "x": 668,
+            "y": 1102.5,
+            "w": 24,
+            "h": 24,
+            "r": 692,
+            "b": 1126.5
+          },
+          "target": {
+            "x": 659,
+            "y": 1090.5,
+            "w": 435,
+            "h": 48,
+            "r": 1094,
+            "b": 1138.5
+          },
+          "itemFontPx": 18,
+          "rowStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none"
+          },
+          "labelStyle": {
+            "color": "rgb(31, 36, 33)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "textDecorationLine": "none",
+            "fontWeight": "400",
+            "opacity": "1",
+            "fontStyle": "normal",
+            "borderLeftWidth": "1px",
+            "borderLeftStyle": "solid"
+          },
+          "swap": null
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "passes": [
+      "aria-allowed-attr",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-hidden-body",
+      "aria-hidden-focus",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-required-children",
+      "aria-required-parent",
+      "aria-roles",
+      "aria-valid-attr-value",
+      "aria-valid-attr",
+      "avoid-inline-spacing",
+      "button-name",
+      "color-contrast",
+      "document-title",
+      "form-field-multiple-labels",
+      "html-has-lang",
+      "html-lang-valid",
+      "label",
+      "list",
+      "listitem",
+      "meta-viewport",
+      "nested-interactive",
+      "target-size"
+    ]
+  }
+}

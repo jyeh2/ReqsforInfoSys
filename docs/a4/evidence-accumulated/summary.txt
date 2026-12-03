@@ -1,22 +1,32 @@
 viewport {'w': 1280, 'h': 800}
 member cards fully visible without scrolling: 2 of 4
 
-AC-1 target size (CSS px, smallest of all lines and buttons)
-  checkbox alone: 24 x 24
-  line tap target (checkbox plus label): min width 435, min height 48
+AC-1 tap target (CSS px)
+  tick control alone: min 24 x 24
+  clickable area of a line (probed, 8 lines): min width 0.0, min height 0.0
+    Sam: '1 bunch Carrots' -> 0.0 x 0.0
+    Sam: '1 bunch Kale' -> 0.0 x 0.0
+    Sam: '1 bag Salad mix' -> 0.0 x 0.0
+    Sam: '2 lb Potatoes' -> 0.0 x 0.0
+    Sam: '1 each Winter squash' -> 0.0 x 0.0
+    Sam: '2 lb Apples' -> 0.0 x 0.0
+    Sam: '1 head Garlic' -> 0.0 x 0.0
+    Raj: 'Swap for Potatoes: 2 lb Sweet potatoes' -> 435.9 x 64.7
   box buttons: min width 435, min height 48
-  smallest vertical gap between line targets: 4
 
-AC-2 ticked line cue other than the checkbox
-  style properties that differ between ticked and unticked lines: none
-  of those, properties that do not use color: none
-  ticked lines show different text from unticked lines: True
+AC-2 cue on each ticked line, other than the checkbox and other than color
+  Raj: Carrots: 3 cue(s) ['different number of elements', 'span.textDecorationLine', 'text']
+  Raj: Kale: 3 cue(s) ['different number of elements', 'span.textDecorationLine', 'text']
+  Raj: Salad mix: 3 cue(s) ['different number of elements', 'span.textDecorationLine', 'text']
+  ticked lines compared: 3; lines with at least 1 cue: 3; lines with at least 2 cues: 3
 
 AC-3 item text size
-  item text font size: min 18 px
+  item name font size: min 18 px, max 18 px (28 lines)
 
-AC-4 swap marker
-  'Swap for Potatoes: 2 lb Sweet potatoes': marker 'Swap for Potatoes:' 18 px, before item name: False, row spans about 3 text lines
+AC-4 swap marker (the word swap in any letter case)
+  'Swap for Potatoes: 2 lb Sweet potatoes'
+    marker 'Swap for Potatoes:': 18 px (item text 18 px, marker at least item size: True)
+    names the replaced item: True; marker before item name: True
 
 axe WCAG 2.2 A/AA violations: 0 []
 axe target-size rule passed: True
