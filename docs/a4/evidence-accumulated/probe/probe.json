@@ -1,0 +1,148 @@
+{
+  "FR016_raj_button_disabled_before_any_tick": true,
+  "tap_on_text_ticks": true,
+  "lines_move_on_tick": false,
+  "AC2_ticked": {
+    "item": {
+      "textDecorationLine": "line-through",
+      "color": "rgb(31, 36, 33)",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "opacity": "1"
+    },
+    "packed": {
+      "textDecorationLine": "none",
+      "color": "rgb(31, 36, 33)",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "opacity": "1"
+    },
+    "text": "1 bunch Carrots ✓ Packed",
+    "bg": "rgb(255, 255, 255)"
+  },
+  "AC2_unticked": {
+    "item": {
+      "textDecorationLine": "none",
+      "color": "rgb(31, 36, 33)",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "opacity": "1"
+    },
+    "packed": null,
+    "text": "1 bag Salad mix",
+    "bg": "rgb(255, 255, 255)"
+  },
+  "AC2_contrast_item_ticked": 15.76,
+  "AC2_contrast_item_unticked": 15.76,
+  "AC2_contrast_packed_label": 15.76,
+  "second_tap_unticks": true,
+  "AC4_swap_markers_in_raj": 1,
+  "AC4_marker_box": {
+    "x": 229,
+    "y": 437.578125,
+    "width": 178.828125,
+    "height": 27.390625
+  },
+  "AC4_item_box": {
+    "x": 229,
+    "y": 468.96875,
+    "width": 156.78125,
+    "height": 23.390625
+  },
+  "AC4_marker_before_item_visually": true,
+  "AC4_marker_before_item_in_dom": true,
+  "AC4_swap_markers_total": 1,
+  "FR016_enabled_when_all_ticked": true,
+  "FR016_disabled_after_untick": true,
+  "FR016_badge_after_mark": true,
+  "FR016_unmark_still_possible_button_text": "Unmark box",
+  "branch_lines": {
+    "Raj": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Sweet potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ],
+    "Mei": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ],
+    "Sam": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ],
+    "Dana": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ]
+  },
+  "branch_lock_notice": [
+    "Lists locked — packing has started, no further changes."
+  ],
+  "v2_lines": {
+    "Raj": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Sweet potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ],
+    "Mei": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ],
+    "Sam": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ],
+    "Dana": [
+      "1 bunch Carrots",
+      "1 bunch Kale",
+      "1 bag Salad mix",
+      "2 lb Potatoes",
+      "1 each Winter squash",
+      "2 lb Apples",
+      "1 head Garlic"
+    ]
+  },
+  "v2_lock_notice": [
+    "Lists locked — packing has started, no further changes."
+  ],
+  "packing_lines_identical_to_v2": true,
+  "screens_vs_v2": {
+    "planner": "identical",
+    "requests": "identical",
+    "member-raj": "identical",
+    "member-mei": "identical"
+  }
+}
