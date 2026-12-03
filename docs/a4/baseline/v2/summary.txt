@@ -1,0 +1,22 @@
+viewport {'w': 1280, 'h': 800}
+member cards fully visible without scrolling: 4 of 4
+
+AC-1 target size (CSS px, smallest of all lines and buttons)
+  checkbox alone: 13 x 13
+  line tap target (checkbox plus label): min width 96.9, min height 19
+  box buttons: min width 96.6, min height 27.7
+  smallest vertical gap between line targets: 8.8
+
+AC-2 ticked line cue other than the checkbox
+  style properties that differ between ticked and unticked lines: none
+  of those, properties that do not use color: none
+  ticked lines show different text from unticked lines: False
+
+AC-3 item text size
+  item text font size: min 14.4 px
+
+AC-4 swap marker
+  '2 lb Sweet potatoesswap for Potatoes': marker 'swap for Potatoes' 11.52 px, before item name: False, row spans about 2 text lines
+
+axe WCAG 2.2 A/AA violations: 0 []
+axe target-size rule passed: True
