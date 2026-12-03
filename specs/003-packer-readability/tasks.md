@@ -21,13 +21,13 @@ for the other views). Because both stories touch the same two files, tasks are s
 
 ## Phase 1: Setup
 
-- [ ] T001 Confirm the baseline: `cd frontend && npm install && npm test` passes and `npx tsc --noEmit` reports no errors before any change (frontend/)
+- [X] T001 Confirm the baseline: `cd frontend && npm install && npm test` passes and `npx tsc --noEmit` reports no errors before any change (frontend/)
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T002 Restructure each line's markup in frontend/src/components/PackingView.tsx: keep `<li key={l.itemId}>` and the `<label>` wrapping the native `<input type="checkbox">` (same `checked` / `onChange` → `toggleCheck`), give `<ul>` the class `pack-list`, `<label>` the class `pack-line` (plus `is-packed` when `checked.has(l.itemId)`), and wrap the quantity/unit/name in `<span className="pack-item">`; give the card grid wrapper `className="cards pack-cards"`. Do not change the order of `state.members` or `list`, the `packingList`/`allLinesChecked`/`isBoxChecked` calls, or any dispatched action (FR-015, FR-016, FR-017 unchanged)
+- [X] T002 Restructure each line's markup in frontend/src/components/PackingView.tsx: keep `<li key={l.itemId}>` and the `<label>` wrapping the native `<input type="checkbox">` (same `checked` / `onChange` → `toggleCheck`), give `<ul>` the class `pack-list`, `<label>` the class `pack-line` (plus `is-packed` when `checked.has(l.itemId)`), and wrap the quantity/unit/name in `<span className="pack-item">`; give the card grid wrapper `className="cards pack-cards"`. Do not change the order of `state.members` or `list`, the `packingList`/`allLinesChecked`/`isBoxChecked` calls, or any dispatched action (FR-015, FR-016, FR-017 unchanged)
 
 **Checkpoint**: Packer view renders the same lines in the same order with the same behavior.
 
@@ -40,8 +40,8 @@ for the other views). Because both stories touch the same two files, tasks are s
 **Independent Test**: At 1280 × 800, every `.pack-line` and box button measures ≥ 48 px tall and wider
 than 48 px; tapping a line's text toggles it; "Mark box checked" disabled until all lines ticked.
 
-- [ ] T003 [US1] Add Packer-scoped CSS in frontend/src/styles.css: `.pack-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }`; `.pack-line { display: flex; align-items: center; gap: 10px; min-height: 48px; width: 100%; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }`; `.pack-line input[type="checkbox"] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--accent); }`
-- [ ] T004 [US1] In frontend/src/components/PackingView.tsx replace `className="small"` on the box button with `className="pack-box-button"`, keeping the existing `disabled` expression and `onClick` exactly; add CSS in frontend/src/styles.css: `.pack-box-button { width: 100%; min-height: 48px; font-size: 1rem; font-weight: 600; }`
+- [X] T003 [US1] Add Packer-scoped CSS in frontend/src/styles.css: `.pack-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }`; `.pack-line { display: flex; align-items: center; gap: 10px; min-height: 48px; width: 100%; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }`; `.pack-line input[type="checkbox"] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--accent); }`
+- [X] T004 [US1] In frontend/src/components/PackingView.tsx replace `className="small"` on the box button with `className="pack-box-button"`, keeping the existing `disabled` expression and `onClick` exactly; add CSS in frontend/src/styles.css: `.pack-box-button { width: 100%; min-height: 48px; font-size: 1rem; font-weight: 600; }`
 
 **Checkpoint**: FR-025 met; US1 independently verifiable with the AC-1 block of summary.txt.
 
@@ -55,8 +55,8 @@ than 48 px; tapping a line's text toggles it; "Mark box checked" disabled until 
 **Independent Test**: Compare a ticked line with the unticked line at the same position in another
 card: text differs ("Packed") and `text-decoration` differs; lines do not move when ticked.
 
-- [ ] T005 [US2] In frontend/src/components/PackingView.tsx add, as the last child of each `.pack-line` label, an always-rendered status slot `<span className="pack-status">` that contains `<span aria-hidden="true">✓</span> Packed` only when the line is ticked (empty otherwise)
-- [ ] T006 [US2] Add CSS in frontend/src/styles.css: `.pack-status { margin-left: auto; min-width: 6.5rem; flex: none; text-align: right; }`, `.pack-line.is-packed .pack-status` content styled as a bordered pill (`display: inline-block` inner via `.pack-status:not(:empty)` with `border: 2px solid var(--text); border-radius: 999px; padding: 2px 10px; font-weight: 700; text-align: center;`), and `.pack-line.is-packed .pack-item { text-decoration: line-through; text-decoration-thickness: 2px; }`. Keep text color `var(--text)` on ticked lines (no fading, no font-weight change on the item text) so contrast and line positions do not change
+- [X] T005 [US2] In frontend/src/components/PackingView.tsx add, as the last child of each `.pack-line` label, an always-rendered status slot `<span className="pack-status">` that contains `<span aria-hidden="true">✓</span> Packed` only when the line is ticked (empty otherwise)
+- [X] T006 [US2] Add CSS in frontend/src/styles.css: `.pack-status { margin-left: auto; min-width: 6.5rem; flex: none; text-align: right; }`, `.pack-line.is-packed .pack-status` content styled as a bordered pill (`display: inline-block` inner via `.pack-status:not(:empty)` with `border: 2px solid var(--text); border-radius: 999px; padding: 2px 10px; font-weight: 700; text-align: center;`), and `.pack-line.is-packed .pack-item { text-decoration: line-through; text-decoration-thickness: 2px; }`. Keep text color `var(--text)` on ticked lines (no fading, no font-weight change on the item text) so contrast and line positions do not change
 
 **Checkpoint**: FR-026 met; ticked lines stand out in grayscale (packing-gray.png).
 
@@ -70,9 +70,9 @@ card: text differs ("Packed") and `text-decoration` differs; lines do not move w
 **Independent Test**: Item text font size is 18 px; Raj's line reads "Swap for Potatoes: 2 lb Sweet
 potatoes" with marker font size = item text size; the first row of 2 cards ends within 800 px.
 
-- [ ] T007 [US3] In frontend/src/components/PackingView.tsx move the swap marker before the item text inside the label: render `{l.swappedFrom && <span className="pack-swap">Swap for {item(l.swappedFrom).name}:</span>}` immediately before `<span className="pack-item">`; remove the old trailing `<span className="tag">swap for …</span>` (the marker still appears only when `l.swappedFrom` is set, i.e. approved swaps — FR-015)
-- [ ] T008 [US3] Add CSS in frontend/src/styles.css: `.pack-line { font-size: 1.125rem; }`, `.pack-item { font-size: 1.125rem; }`, `.pack-swap { font-size: 1.125rem; font-weight: 700; padding: 0 8px; border: 2px solid var(--info-text); border-radius: 4px; background: var(--info-bg); color: var(--info-text); white-space: nowrap; }`, and `.pack-line` content wrapping via an inner flex-wrap so long lines wrap without breaking the target
-- [ ] T009 [US3] Add CSS in frontend/src/styles.css: `.cards.pack-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }` and tighten the Packer card header (`.pack-cards .card h3` keeps `margin: 0`) so the first row of 2 cards fits within 800 px at 1280 × 800 (FR-027 boundary)
+- [X] T007 [US3] In frontend/src/components/PackingView.tsx move the swap marker before the item text inside the label: render `{l.swappedFrom && <span className="pack-swap">Swap for {item(l.swappedFrom).name}:</span>}` immediately before `<span className="pack-item">`; remove the old trailing `<span className="tag">swap for …</span>` (the marker still appears only when `l.swappedFrom` is set, i.e. approved swaps — FR-015)
+- [X] T008 [US3] Add CSS in frontend/src/styles.css: `.pack-line { font-size: 1.125rem; }`, `.pack-item { font-size: 1.125rem; }`, `.pack-swap { font-size: 1.125rem; font-weight: 700; padding: 0 8px; border: 2px solid var(--info-text); border-radius: 4px; background: var(--info-bg); color: var(--info-text); white-space: nowrap; }`, and `.pack-line` content wrapping via an inner flex-wrap so long lines wrap without breaking the target
+- [X] T009 [US3] Add CSS in frontend/src/styles.css: `.cards.pack-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }` and tighten the Packer card header (`.pack-cards .card h3` keeps `margin: 0`) so the first row of 2 cards fits within 800 px at 1280 × 800 (FR-027 boundary)
 
 **Checkpoint**: FR-027 and FR-028 met.
 
@@ -80,9 +80,9 @@ potatoes" with marker font size = item text size; the first row of 2 cards ends 
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T010 Update the header comment of frontend/src/components/PackingView.tsx to cite FR-025..FR-028 (A4-CR-4) alongside FR-015..FR-017
-- [ ] T011 Run `npm test` and `npx tsc --noEmit` and `npm run build` in frontend/ and confirm they pass; confirm `git diff --stat` touches only frontend/src/components/PackingView.tsx, frontend/src/styles.css and specs/003-packer-readability/ (specs/001-* and specs/002-* untouched)
-- [ ] T012 Follow specs/003-packer-readability/quickstart.md manual spot checks (tap text toggles, disabled rule, no line movement, dark mode, other views unchanged)
+- [X] T010 Update the header comment of frontend/src/components/PackingView.tsx to cite FR-025..FR-028 (A4-CR-4) alongside FR-015..FR-017
+- [X] T011 Run `npm test` and `npx tsc --noEmit` in frontend/ and a production build to a scratch folder (`npx vite build --outDir <scratch>`; there is no plain `build` script, and `build:v2` would overwrite the deployed `v2/` folder) and confirm they pass; confirm `git diff --stat` touches only frontend/src/components/PackingView.tsx, frontend/src/styles.css and specs/003-packer-readability/ (specs/001-* and specs/002-* untouched)
+- [X] T012 Follow specs/003-packer-readability/quickstart.md manual spot checks (tap text toggles, disabled rule, no line movement, dark mode, other views unchanged)
 
 ---
 

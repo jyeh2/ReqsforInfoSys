@@ -75,3 +75,26 @@ th { color: var(--muted); font-weight: 600; }
 .check-list { list-style: none; padding: 0; margin: 8px 0; font-size: .9rem; }
 .check-list li { padding: 3px 0; }
 .check-list input { margin-right: 6px; }
+
+/* Packer view readability — A4-CR-4 (FR-025..FR-028). Packer-scoped; shared classes above unchanged. */
+.cards.pack-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }                     /* FR-027: 2 cards per row */
+.pack-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.pack-line {                                                                                 /* FR-025: whole line is one >=48px target */
+  display: flex; align-items: center; gap: 10px; min-height: 48px; width: 100%;
+  padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+  font-size: 1.125rem; line-height: 1.3;                                                     /* FR-027: 18px item text */
+}
+.pack-line input[type="checkbox"] { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+.pack-text { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pack-item { font-size: 1.125rem; }
+.pack-line.is-packed .pack-item { text-decoration: line-through; text-decoration-thickness: 2px; }  /* FR-026 cue 1 */
+.pack-swap {                                                                                 /* FR-028: marker before name, same size */
+  font-size: 1.125rem; font-weight: 700; padding: 0 8px; border: 2px solid var(--info-text);
+  border-radius: 4px; background: var(--info-bg); color: var(--info-text); white-space: nowrap;
+}
+.pack-status { flex: none; min-width: 6.5rem; text-align: right; }                         /* reserved slot: no shift on tick */
+.pack-packed {                                                                               /* FR-026 cue 2: text label */
+  display: inline-block; font-size: 1rem; font-weight: 700; padding: 1px 10px;
+  border: 2px solid var(--text); border-radius: 999px; color: var(--text); white-space: nowrap;
+}
+.pack-box-button { width: 100%; min-height: 48px; font-size: 1rem; font-weight: 600; }      /* FR-025 */
