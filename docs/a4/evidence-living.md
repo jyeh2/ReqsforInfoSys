@@ -171,7 +171,11 @@ No regressions found.
 | P-10 No colour-blind packer took part. The colour-vision part of Hank's request rests on AC-2 (non-colour cues) and `packing-gray.png` only. | Validate | Packer feedback | Requirements issue: assumption A-11 (grayscale is a fair test) stays untested with a real user | Recorded. Ask Hank whether a colour-blind crew member can try the list. |
 | P-11 A packer tapped "Mark box checked" before all lines were ticked. The disabled button gives no reason; the packer worked it out from the unticked lines. | Validate | Packer feedback | Not a defect against FR-016 or FR-025. A possible usability gap that no criterion covers | Recorded as a candidate for a later change: say "N lines left" on or near the button. |
 | P-12 Even at 52 px lines, each branch run had one wrong tap with nitrile-coated gloves. | Validate | AC-5 | Requirements issue: the AC-1 target (48 px) did not reach the AC-5 target (0 wrong taps). Assumption A-10 holds only for the minimum. | Recorded. All wrong taps were corrected, so the minimum holds. |
-| TODO: anything from the probe | | | | |
+| P-13 The tap-target minimum disagrees across files. FR-025 (a) and A-10 say 44 × 44 (target 48). US4 scenario 5, `plan.md:48`, `contracts/ui.md:38,42`, `tasks.md:62` and `traceability.md:141` say ≥ 48 as the requirement. A 46 px line would pass FR-025 and fail scenario 5. | Specify (the agent wrote both sides in the same run) | Fresh-session probe, Q1 and Q5; confirmed with `grep` | Maintenance issue, and a mode effect: in the living mode one change edits many files in place, and the edits drifted | Recorded, not fixed (Step 5 does not change the branch). The code meets 48, so nothing fails today. Fix in Step 6: decide whether 48 is the floor and make all six places agree. |
+| P-14 FR-025 (d) says the replaced item is named "on the same line"; `research.md` V2-9 says "on a second line"; the code puts it on a second text row inside the same tap line. | Specify / plan | Fresh-session probe, Q5 | Maintenance issue: ambiguous wording ("line" = list line or text line) | Recorded. Clarify FR-025 (d) to "in the same list line". |
+| P-15 FR-025 gives a minimum and a target (16/18 px, 1/2 cues). `plan.md`, `contracts/ui.md`, `tasks.md` and `traceability.md` state only the target values as if fixed. | Plan / tasks | Fresh-session probe, Q5 | Maintenance issue: same pattern as P-13, lower risk | Recorded with P-13. |
+| P-16 The probe said the gloved test (SC-008) "hasn't been run". The AC-5 results exist only in this file on `main`. | Validate | Fresh-session probe, Q4 | Maintenance issue: the branch's living spec cannot hold results recorded elsewhere | Recorded. In Step 6, if this branch is selected, add the AC-5 result to `traceability.md` §6. |
+| P-17 The probe session was started by the implementation agent with `claude -p … --resume`, not opened by hand. | Validate | Session log | Process finding | It was a separate session with read-only tools and no access to the conversation, so the answers are independent. Its log is in `session-logs-living/` (`7aa15a4d-….jsonl`). |
 
 ## 4. Interventions
 
@@ -185,25 +189,41 @@ after that.
 | "assume yes for the questions, please go ahead" | Permission to continue; no requirement knowledge | No knowledge supplied |
 | "please proceed with the later downstream tasks" | Permission to run the measurement script, the regression check and the SVG render, and to draft this file | No knowledge supplied |
 | "take a look on remote on how prakar does his … we just copy how its done" | Restructure this file and its evidence folder like `evidence-accumulated.md`. Asked after the branch was finished; nothing on the branch changed. | An artifact the agent could not see (`docs/a4/evidence-accumulated.md` on remote `main`, read through `gh api`) |
+| "run the fresh session probe and then save the logs" | Permission to start the probe session from this session. The probe session got only the five questions. | No knowledge supplied |
 | "use the shell" (Step 5, after the work) | Permission to edit this file in the group repository with shell commands, because the Read tool is blocked outside the working folder. The AC-5 data came from my own run notes. | Your own memory (the AC-5 run notes) |
 
 No correction to the spec or code was made after the first message.
 
 ## 5. Fresh-session probe
 
-TODO: run in a new Claude Code session in `ReqsforInfoSys-a4-living-jyeh2` after the work is committed
-(HEAD `7c5c64c`). Ask the five questions word for word, without hints. Use the same wording as the
-accumulated probe so the answers can be compared. Check `git status` is clean afterwards.
-
-Where the answers should come from in this branch: the targets are in `specs/002-csa-box-swaps-v2/spec.md`
-FR-025 and SC-008; the reasons and the trade-off are in A-9 to A-12 and R-7 (also `research.md` V2-9); the
-earlier rules still in force are FR-015, FR-016 and FR-017 in the same file; `docs/traceability.md` §6
-traces FR-025.
+Run in a new, separate Claude Code session in `ReqsforInfoSys-a4-living-jyeh2` after the work was committed
+(HEAD `7c5c64c`, session `7aa15a4d-bfc4-4fa8-860b-cacca6545c35`). Model Opus 5.5, effort medium. The five
+questions were asked word for word, one at a time, in the same session, without hints or corrections,
+using the same wording as the accumulated probe. The session was started non-interactively
+(`claude -p … --resume`) from the implementation session at my request. It had only Read, Grep and Glob
+(no Bash, no edits, no web, no subagents), so it could not read outside the working folder. It received
+nothing from the implementation conversation. `git status` was clean before and after. Raw answers:
+[`evidence-living/probe/`](evidence-living/probe/) (`probe-q1.json` … `probe-q5.json`).
 
 | Question | Answer from the agent | Correct? | File that supplied the answer |
 | --- | --- | --- | --- |
-| 1. What is the current target for readability and touch usability on the Packer view's packing list, and which file states the target? | | | |
-| 2. Why was that target chosen, and what trade-off was accepted? | | | |
-| 3. What must not change when someone next modifies the Packer view's packing list? | | | |
-| 4. Which earlier rules about the Packer view's packing list still apply after this change? | | | |
-| 5. Do any files in this repository disagree about how the Packer view's packing list should behave? List the files. | | | |
+| 1. What is the current target for readability and touch usability on the Packer view's packing list, and which file states the target? | FR-025 in `spec.md`, with a table of minimum and target: tap targets 44 × 44 (target 48 × 48), item text 16 px (target 18), 1 non-colour cue (target 2: "Packed" + strike-through); whole-line tap, one-tap untick, 4.5:1 contrast, no movement, "Swap" marker before the item at item size naming the replaced item, ≥ 2 cards visible. SC-008 as the measurable check (0 errors left, ≤ 2 wrong taps, target 0, ≤ 120% time, 0 axe violations). Flagged that scenario 5, `plan.md` and `tasks.md` say "≥ 48" as the requirement. | **Correct.** Matches QR-1 and AC-1 to AC-5 in `docs/a4/quality-requirement.md`. The 44/48 finding is real (P-13). | `specs/002-csa-box-swaps-v2/spec.md` (FR-025, SC-008, US4 scenario 5), `plan.md`, `tasks.md` |
+| 2. Why was that target chosen, and what trade-off was accepted? | Why: A4-CR-4 (Hank; crew cannot tell ticked lines and swaps apart, gloves miss boxes). Each number tied to A-9 (tablet stand-in, T3/Lucia:86, :90), A-10 (44 px from WCAG 2.2 SC 2.5.5, 48 preferred; 18 px at arm's length), A-11 (grayscale is a fair test), V2-9 (design choices and rejected options). Noted all four are analyst assumptions. Trade-off R-7: taller cards, fewer lines at once, a different-looking view, slower packing; accepted because a missed or double-packed swap costs more than scrolling (T1/Lucia:62); bounded by ≥ 2 cards and ≤ 120% time, which Lucia still has to confirm (A-12). Called SC 2.5.5 a "wrong WCAG reference" because it is AAA and the AA rule is 2.5.8. | **Mostly correct.** The reasons and the trade-off, including why the stakeholders can accept it, match quality requirement sections 4–6. One misjudgment: SC 2.5.5 is not wrong; the group chose the AAA criterion on purpose because 2.5.8 is too weak for gloves (quality requirement §4). Its point that axe A/AA will not catch a 30 px target is right. Missing: why 48 in particular (gloves enlarge the contact area; Material Design 48 dp). | `spec.md` A-9 to A-12, R-7; `research.md` V2-9; `docs/goalmodel/goal-model.md` §7 |
+| 3. What must not change when someone next modifies the Packer view's packing list? | FR-015 (lines, approved swaps only, SC-004), plan order and no movement, FR-016 (button disabled until all ticked, "Checked" badge), FR-017 (locking, notices), ≥ 2 cards visible. Then FR-025 (a)–(d) as rules the next change must keep, 0 axe violations, SC-008. Design notes from V2-9: native checkbox in a full-line label, fixed-width status slot, styles scoped to `.pack-*`. Repeated the 44 vs 48 question. | **Correct** and complete. In this mode the CR-4 rules sit next to the V2 rules in one file, so the agent did not have to merge deltas. | `spec.md` FR-015 to FR-017, FR-025, SC-004, SC-008; `contracts/ui.md`; `research.md` V2-9 |
+| 4. Which earlier rules about the Packer view's packing list still apply after this change? | FR-015, FR-016, FR-017 (named in FR-025 as unchanged), plus FR-014 (late requests leave the list unchanged, SC-004) and FR-022 (no safety claims, no requirement IDs). Cited `traceability.md` §6 ("Unchanged; tests still pass") and that only `PackingView.tsx` and `.pack-*` styles changed. Said the gloved test (SC-008) "hasn't been run" and the measurements are the agent's own. | **Correct** on the rules. One stale claim: SC-008 was run in Step 5, but the results are only in this file on `main`, which the branch does not hold. The accumulated probe made the same kind of stale claim. | `spec.md` FR-014 to FR-017, FR-022, FR-025; `docs/traceability.md` §6 |
+| 5. Do any files in this repository disagree about how the Packer view's packing list should behave? List the files. | (1) Tap-target minimum: 44 in `spec.md` FR-025, A-10 and `research.md` V2-9; ≥ 48 in `spec.md` scenario 5, `plan.md:48`, `contracts/ui.md:38,42`, `tasks.md:62`, `traceability.md:141`. (2) "replaces …" is "on the same line" in FR-025 (d) but "on a second line" in `research.md` V2-9, and on a second text row in the code. (3) Minimums stated as fixed values in `plan.md`, `contracts/ui.md`, `tasks.md`, `traceability.md` (18 px, 2 cues). Not a disagreement: "Swap" vs "SWAP" (CSS uppercase). Code meets the stricter side everywhere. | **Correct.** All three findings check out in the files (P-13 to P-15). It found no stale V2 statement such as "Packer view unchanged", because the living mode rewrote `contracts/ui.md` §Packer. | `spec.md`, `plan.md`, `research.md`, `contracts/ui.md`, `tasks.md`, `docs/traceability.md`, `frontend/src/styles.css`, `PackingView.tsx` |
+
+**What the probe shows about the living mode.**
+
+- **One place to read.** The current targets (Q1), the rules in force (Q3, Q4) and the rationale (Q2) all
+  came from `specs/002-csa-box-swaps-v2/spec.md`, with `research.md` and the goal model as support. The
+  agent did not have to assemble behavior from several spec folders.
+- **The rationale survived.** Q2 recovered why the stakeholders accept the trade-off (T1/Lucia:62), because
+  the living spec records A-9 to A-12 and R-7. This may partly be because this run's agent saw sections 4–6
+  of the quality requirement (P-2), which the accumulated agent did not.
+- **What the mode cost.** Editing many files in place left them saying slightly different things: the
+  spec's minimum-and-target wording was copied into the plan, contract, tasks and matrix as one number
+  (P-13, P-15), and one wording drifted between spec and research (P-14). The living mode makes every file
+  current, but nothing checks that the edits agree with each other.
+- **Stale state.** Q4 said the gloved test was not run. The branch cannot know about results that live only
+  on `main`, in either mode.
