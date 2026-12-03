@@ -1,22 +1,32 @@
 viewport {'w': 1280, 'h': 800}
 member cards fully visible without scrolling: 4 of 4
 
-AC-1 target size (CSS px, smallest of all lines and buttons)
-  checkbox alone: 13 x 13
-  line tap target (checkbox plus label): min width 96.9, min height 19
+AC-1 tap target (CSS px)
+  tick control alone: min 13 x 13
+  clickable area of a line (probed, 8 lines): min width 97.9, min height 19.2
+    Sam: '1 bunch Carrots' -> 131.8 x 19.7
+    Sam: '1 bunch Kale' -> 110.7 x 19.7
+    Sam: '1 bag Salad mix' -> 130.7 x 19.2
+    Sam: '2 lb Potatoes' -> 111.9 x 19.2
+    Sam: '1 each Winter squash' -> 168.8 x 19.7
+    Sam: '2 lb Apples' -> 97.9 x 19.7
+    Sam: '1 head Garlic' -> 112.5 x 19.2
+    Raj: '2 lb Sweet potatoesswap for Potatoes' -> 196.3 x 40.3
   box buttons: min width 96.6, min height 27.7
-  smallest vertical gap between line targets: 8.8
 
-AC-2 ticked line cue other than the checkbox
-  style properties that differ between ticked and unticked lines: none
-  of those, properties that do not use color: none
-  ticked lines show different text from unticked lines: False
+AC-2 cue on each ticked line, other than the checkbox and other than color
+  Raj: Carrots: 0 cue(s) 
+  Raj: Kale: 0 cue(s) 
+  Raj: Salad mix: 0 cue(s) 
+  ticked lines compared: 3; lines with at least 1 cue: 0; lines with at least 2 cues: 0
 
 AC-3 item text size
-  item text font size: min 14.4 px
+  item name font size: min 14.4 px, max 14.4 px (28 lines)
 
-AC-4 swap marker
-  '2 lb Sweet potatoesswap for Potatoes': marker 'swap for Potatoes' 11.52 px, before item name: False, row spans about 2 text lines
+AC-4 swap marker (the word swap in any letter case)
+  '2 lb Sweet potatoesswap for Potatoes'
+    marker 'swap for Potatoes': 11.52 px (item text 14.4 px, marker at least item size: False)
+    names the replaced item: True; marker before item name: False
 
 axe WCAG 2.2 A/AA violations: 0 []
 axe target-size rule passed: True
