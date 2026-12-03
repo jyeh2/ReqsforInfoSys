@@ -4,7 +4,7 @@
 > check yourself. Do not accept the agent's report of a result as evidence." Re-run the commands in "How we
 > measured", compare the output, and remove this note. Fields marked TODO need the member.
 
-- **Member:** jyeh2 (TODO: full name)
+- **Member:** Tzu-Chuan Yeh (jyeh2)
 - **Mode:** living
 - **Branch:** `a4-living-jyeh2` (working folder `ReqsforInfoSys-a4-living-jyeh2`)
 - **Claude Code model:** Opus 5.5 (`claude-opus-5-5`). The session log records `claude-opus-5-5` on every
