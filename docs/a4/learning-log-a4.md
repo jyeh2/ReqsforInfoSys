@@ -114,7 +114,7 @@ I give the full details in [`evidence-living.md`](evidence-living.md) §3 to §5
   issue. We added a pointer to the results in the branch's matrix.
 - **P-8 to P-12: The AC-5 runs found gaps (validate).** Two packers took turns instead of one, and we did
   not record some details. I classify these as process findings. Each branch run still had one wrong tap at
-  52 px with gloves coated in nitrile (P-12). I classify P-12 as a requirements issue, because the 48 px
+  52 px with winter gloves (P-12). I classify P-12 as a requirements issue, because the 48 px
   target in AC-1 did not reach the target of 0 wrong taps in AC-5. No packer who cannot tell colors apart
   took part (P-10). One packer tapped the disabled "Mark box checked" button and got no explanation (P-11).
   No criterion covers that gap in usability.

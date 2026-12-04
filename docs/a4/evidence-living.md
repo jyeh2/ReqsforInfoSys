@@ -70,8 +70,8 @@ Run each check yourself. Do not accept the agent's report of a result as evidenc
 
 **AC-5 runs.** Run on 2026-12-03 as a role play. Key to the roles: Raj = Tzu-Chuan Yeh, Sam = Haozhe,
 Lucia = Prakhar Gupta. Sam (Haozhe) and Diana took turns packing; a third person recorded times, wrong taps
-and errors. Device: iPad (10th generation), touchscreen, app shown at 1280 × 800. Gloves: medium-thickness
-nitrile-coated work gloves, the same for every run. Runs alternated V2 → branch to spread the learning
+and errors. Device: iPad (10th generation), touchscreen, app shown at 1280 × 800. Gloves: winter gloves,
+the same pair for every run. Runs alternated V2 → branch to spread the learning
 effect. Setup before each run: Reset demo, publish, Raj requests Potatoes → Sweet potatoes, approve,
 confirm, Packer view with no ticks.
 
@@ -96,7 +96,7 @@ Reading of the results:
   tick that nobody noticed, which is the failure Hank describes. On the branch every wrong tap was noticed
   and corrected. The packers said ticked lines were easier to see on the branch, which fits AC-2.
 - **The target was not met.** Each branch run still had one wrong tap. A 52 px line height did not remove
-  wrong taps with nitrile-coated gloves.
+  wrong taps with winter gloves.
 - **The branch was faster, not slower.** Median 45 s against 52 s, although packers had to scroll to reach
   Sam's and Dana's cards. No tick happened by accident while scrolling.
 - **Small sample, and not one packer.** Two packers took turns, 3 runs per build. The result shows a
@@ -167,7 +167,7 @@ No regressions found.
 | P-9 The lines left wrong in V2 runs 3 and 5, and which packer did runs 4–6, were not recorded. | Validate | Run notes | Process finding | Recorded. It does not change the pass or fail result. Record them in any repeat. |
 | P-10 No colour-blind packer took part. The colour-vision part of Hank's request rests on AC-2 (non-colour cues) and `packing-gray.png` only. | Validate | Packer feedback | Requirements issue: assumption A-11 (grayscale is a fair test) stays untested with a real user | Recorded. Ask Hank whether a colour-blind crew member can try the list. |
 | P-11 A packer tapped "Mark box checked" before all lines were ticked. The disabled button gives no reason; the packer worked it out from the unticked lines. | Validate | Packer feedback | Not a defect against FR-016 or FR-025. A possible usability gap that no criterion covers | Recorded as a candidate for a later change: say "N lines left" on or near the button. |
-| P-12 Even at 52 px lines, each branch run had one wrong tap with nitrile-coated gloves. | Validate | AC-5 | Requirements issue: the AC-1 target (48 px) did not reach the AC-5 target (0 wrong taps). Assumption A-10 holds only for the minimum. | Recorded. All wrong taps were corrected, so the minimum holds. |
+| P-12 Even at 52 px lines, each branch run had one wrong tap with winter gloves. | Validate | AC-5 | Requirements issue: the AC-1 target (48 px) did not reach the AC-5 target (0 wrong taps). Assumption A-10 holds only for the minimum. | Recorded. All wrong taps were corrected, so the minimum holds. |
 | P-13 The tap-target minimum disagrees across files. FR-025 (a) and A-10 say 44 × 44 (target 48). US4 scenario 5, `plan.md:48`, `contracts/ui.md:38,42`, `tasks.md:62` and `traceability.md:141` say ≥ 48 as the requirement. A 46 px line would pass FR-025 and fail scenario 5. | Specify (the agent wrote both sides in the same run) | Fresh-session probe, Q1 and Q5; confirmed with `grep` | Maintenance issue, and a mode effect: in the living mode one change edits many files in place, and the edits drifted | Recorded, not fixed (Step 5 does not change the branch). The code meets 48, so nothing fails today. Fix in Step 6: decide whether 48 is the floor and make all six places agree. |
 | P-14 FR-025 (d) says the replaced item is named "on the same line"; `research.md` V2-9 says "on a second line"; the code puts it on a second text row inside the same tap line. | Specify / plan | Fresh-session probe, Q5 | Maintenance issue: ambiguous wording ("line" = list line or text line) | Recorded. Clarify FR-025 (d) to "in the same list line". |
 | P-15 FR-025 gives a minimum and a target (16/18 px, 1/2 cues). `plan.md`, `contracts/ui.md`, `tasks.md` and `traceability.md` state only the target values as if fixed. | Plan / tasks | Fresh-session probe, Q5 | Maintenance issue: same pattern as P-13, lower risk | Recorded with P-13. |
