@@ -141,7 +141,7 @@ O-11, O-12.
 ## 6. Assignment 4: change request A4-CR-4 (Prototype V3)
 
 **Selected branch**: [`a4-living-jyeh2`](https://github.com/jyeh2/ReqsforInfoSys/tree/a4-living-jyeh2)
-(living mode, HEAD `7c5c64c`). **Deployed as**: https://jyeh2.github.io/ReqsforInfoSys/v3/.
+(living mode; V3 code from `7c5c64c`, spec fixes in `67a1afa`). **Deployed as**: https://jyeh2.github.io/ReqsforInfoSys/v3/.
 **Spec**: the living V2 spec on that branch, [`spec.md`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/specs/002-csa-box-swaps-v2/spec.md); text added
 for CR-4 is marked **[CR-4]**. **Evidence**: [`a4/evidence-living.md`](a4/evidence-living.md) (acceptance
 criteria AC-1 to AC-5, regression check, problems P-1 to P-17), measured against
@@ -152,19 +152,20 @@ crew, including packers wearing gloves and packers who cannot tell colors apart.
 list skip or double-pack lines, so an approved swap can miss the member's box. Selection rationale:
 [`a4/analysis.md`](a4/analysis.md) Step 2.
 
-**Goal**: the branch adds the accessibility softgoal as **SQ-1** under SG-15 in its goal model. The group
-analysis names the same softgoal **SG-21**. Both IDs refer to the same goal.
+**Goal**: softgoal **SG-21** "Each crew member can read and use the packing list in the shed"
+(accessibility), under SG-15, as proposed in [`a4/analysis.md`](a4/analysis.md) and added to the branch's
+goal model.
 
 ### 6.1 New and modified requirements
 
 | Requirement | Evidence | Goal | Code / Implementation (V3) | Status in V3 | Change request |
 |---|---|---|---|---|---|
-| **FR-025** (new) Packer view on a 1280 × 800 touch screen: (a) whole line is the tap target, lines and box buttons ≥ 44 × 44 px (target 48), tap again unticks; (b) ticked cue that is not the checkbox and not color (target two: "Packed" and strike-through), contrast ≥ 4.5:1, no line moves; (c) item text ≥ 16 px (target 18); (d) "Swap" marker before the item, at least item size, naming the replaced item; FR-015 to FR-017 unchanged; ≥ 2 cards fully visible | A4-CR-4 (Hank); T3/Lucia:86, T3/Lucia:90 (phone or tablet); T1/Lucia:62 (missed swap) | SQ-1 / SG-21 → SG-15, SG-14 | [`components/PackingView.tsx`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/components/PackingView.tsx); `.pack-*` rules in [`styles.css`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/styles.css) | **Fully satisfied** at target: AC-1 lines 435.6 × 52 px, box buttons 435 × 48 px (scrolled run, P-1); AC-2 four cues on 3 of 3 ticked lines, lowest contrast 5.57:1; AC-3 18 px on 28 of 28 lines; AC-4 "SWAP" 18 px before the item, names "2 lb Potatoes"; 2 of 4 cards visible (boundary minimum) | [A4-CR-4](a4/analysis.md) (new) |
-| **SC-008** (new) Gloved packer ticks 4 boxes: 0 errors left, ≤ 2 wrong taps per run (target 0), median time ≤ 120% of V2, 0 WCAG 2.2 A/AA violations | A4-CR-4 (Hank) | SQ-1 / SG-21 | AC-5 manual runs (iPad, nitrile-coated gloves); axe audit | **Partially satisfied**: minimum met (0 errors left in 3 of 3 runs, 1 wrong tap per run, all corrected; median 45 s = 87% of V2's 52 s; axe 0 violations). Target of 0 wrong taps not met (P-12) | [A4-CR-4](a4/analysis.md) (new) |
+| **FR-025** (new) Packer view on a 1280 × 800 touch screen: (a) whole line is the tap target, lines and box buttons ≥ 44 × 44 px (target 48), tap again unticks; (b) ticked cue that is not the checkbox and not color (target two: "Packed" and strike-through), contrast ≥ 4.5:1, no line moves; (c) item text ≥ 16 px (target 18); (d) "Swap" marker before the item, at least item size, naming the replaced item; FR-015 to FR-017 unchanged; ≥ 2 cards fully visible | A4-CR-4 (Hank); T3/Lucia:86, T3/Lucia:90 (phone or tablet); T1/Lucia:62 (missed swap) | SG-21 → SG-15, SG-14 | [`components/PackingView.tsx`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/components/PackingView.tsx); `.pack-*` rules in [`styles.css`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/styles.css) | **Fully satisfied** at target: AC-1 lines 435.6 × 52 px, box buttons 435 × 48 px (scrolled run, P-1); AC-2 four cues on 3 of 3 ticked lines, lowest contrast 5.57:1; AC-3 18 px on 28 of 28 lines; AC-4 "SWAP" 18 px before the item, names "2 lb Potatoes"; 2 of 4 cards visible (boundary minimum) | [A4-CR-4](a4/analysis.md) (new) |
+| **SC-008** (new) Gloved packer ticks 4 boxes: 0 errors left, ≤ 2 wrong taps per run (target 0), median time ≤ 120% of V2, 0 WCAG 2.2 A/AA violations | A4-CR-4 (Hank) | SG-21 | AC-5 manual runs (iPad, nitrile-coated gloves); axe audit | **Partially satisfied**: minimum met (0 errors left in 3 of 3 runs, 1 wrong tap per run, all corrected; median 45 s = 87% of V2's 52 s; axe 0 violations). Target of 0 wrong taps not met (P-12) | [A4-CR-4](a4/analysis.md) (new) |
 | **FR-015** Per-member packing list with approved swaps | (see §1) | SG-14 | `domain/packing.ts` unchanged; swap line shown through FR-025 (d) | **Partially satisfied**: the regression check passed, but an open packing list does not show a newly approved swap until reload (A4-CR-1, known defect, not fixed in V3) | [A4-CR-1](a4/analysis.md) (defect); [A4-CR-4](a4/analysis.md) (presentation) |
 | **FR-016** Tick each line; box "Checked" only when all ticked | (see §1) | SG-15 | `domain/packing.ts` unchanged; whole-line tap in `PackingView.tsx`; new order test in [`domain/packing.test.ts`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/domain/packing.test.ts) | **Fully satisfied** (regression check: button disabled at 6 of 7, enabled at 7 of 7) | [A4-CR-4](a4/analysis.md) (modified presentation) |
 | **FR-017** Lists lock at packing | (see §1) | SG-17, SG-15 | unchanged | Unchanged from V2 (Partially satisfied, O-6 deferred) | [A4-CR-4](a4/analysis.md) (must not change) |
-| **Assumptions A-9 to A-12, trade-off R-7** (new) Tablet viewport; 44/48 px for gloves; grayscale as a stand-in for color vision; up to 20% slower accepted; density traded for readability | A4-CR-4; T3/Lucia:86, T3/Lucia:90, T1/Lucia:62 | SQ-1 / SG-21 | spec.md Assumptions and Risks | A-10 holds for the minimum only (P-12). A-11 untested with a real color-blind packer (P-10). A-12 holds (87% of V2 time). R-7 accepted (2 of 4 cards visible) | [A4-CR-4](a4/analysis.md) (new) |
+| **Assumptions A-9 to A-12, trade-off R-7** (new) Tablet viewport; 44/48 px for gloves; grayscale as a stand-in for color vision; up to 20% slower accepted; density traded for readability | A4-CR-4; T3/Lucia:86, T3/Lucia:90, T1/Lucia:62 | SG-21 | spec.md Assumptions and Risks | A-10 holds for the minimum only (P-12). A-11 untested with a real color-blind packer (P-10). A-12 holds (87% of V2 time). R-7 accepted (2 of 4 cards visible) | [A4-CR-4](a4/analysis.md) (new) |
 
 All other requirements that §1 and §5 mark as fully satisfied in V2 (FR-001 to FR-008, FR-011, FR-014,
 FR-018 to FR-024) were re-verified on the branch: 23 of 23 browser checks and 34 of 34 unit tests pass, with
@@ -178,15 +179,19 @@ no regressions ([`a4/evidence-living.md`](a4/evidence-living.md) §2).
 | [A4-CR-2](a4/analysis.md) Box page shows changes in too many ways | Change of approach | FR-006, FR-008 | Not selected; conflicts with CR-3 (goal SG-19) |
 | [A4-CR-3](a4/analysis.md) "Farm-approved" substitutes read as checked for nuts | Change of intent | FR-010, FR-022 | Not selected; only partly buildable without farm data (goal SG-20) |
 
-### 6.3 Open maintenance issues on the selected branch
+### 6.3 Maintenance issues found in Step 5 and resolved in Step 6
 
-Found by the fresh-session probe ([`a4/evidence-living.md`](a4/evidence-living.md) §3). The V3 code meets the
-48 px target, so nothing fails today, but the spec artifacts disagree:
+The fresh-session probe found that the spec artifacts on the branch disagreed
+([`a4/evidence-living.md`](a4/evidence-living.md) §3). They were fixed on the branch in Step 6, after the
+branch was selected (commit `67a1afa`, spec and docs only, no code change):
 
-- **P-13**: FR-025 (a) and A-10 give 44 px as the minimum, while US4 scenario 5, `plan.md`, `contracts/ui.md`
-  and `tasks.md` give 48 px as the requirement.
-- **P-14**: FR-025 (d) says the replaced item is named "on the same line"; `research.md` says "on a second
-  line". The code puts it on a second text row inside the same tap line.
-- **P-15**: `plan.md`, `contracts/ui.md` and `tasks.md` state only the target values, not FR-025's minimums.
-- **P-1**: the shared measurement script reports AC-1 as 0 × 0 for cards below the fold because it does not
-  scroll; AC-1 above uses the scrolled re-run.
+- **P-13 and P-15**: US4 scenario 5, `plan.md`, `contracts/ui.md`, `tasks.md` and the branch's matrix stated
+  48 px as the requirement. They now say ≥ 44 px with a 48 px target, as FR-025, A-10 and the group quality
+  requirement do, and they state the 16 px and one-cue minimums as well as the targets.
+- **P-14**: FR-025 (d) and `research.md` now both say the replaced item is named within the same list line.
+- **P-16**: the branch's matrix now points to the SC-008 result in `evidence-living.md`.
+- The branch's softgoal ID SQ-1 was renamed SG-21 to match the group analysis, and the diagram was
+  regenerated.
+
+Still open: **P-1**, the shared measurement script reports AC-1 as 0 × 0 for cards below the fold because it
+does not scroll. AC-1 above uses the scrolled re-run.
