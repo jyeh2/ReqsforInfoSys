@@ -71,7 +71,8 @@ Run each check yourself. Do not accept the agent's report of a result as evidenc
 **AC-5 runs.** Run on 2026-12-03 as a role play. Key to the roles: Raj = Tzu-Chuan Yeh, Sam = Haozhe,
 Lucia = Prakhar Gupta. Sam (Haozhe) and Diana took turns packing; a third person recorded times, wrong taps
 and errors. Device: iPad (10th generation), touchscreen, app shown at 1280 × 800. Gloves: winter gloves,
-the same pair for every run. Runs alternated V2 → branch to spread the learning
+the same pair for every run. AC-5 asks for work gloves, but we had no nitrile-coated work gloves, so I used
+my own winter gloves instead (P-8). Runs alternated V2 → branch to spread the learning
 effect. Setup before each run: Reset demo, publish, Raj requests Potatoes → Sweet potatoes, approve,
 confirm, Packer view with no ticks.
 
@@ -163,7 +164,7 @@ No regressions found.
 | P-5 `npm run build:v2` empties and rewrites `v2/`, the deployed V2 prototype, on the branch. | Implement | `git status` after the build | Maintenance issue, and a mode effect: in the living mode the branch's `v2/` is V2 plus CR-4, so the folder name no longer matches the deployed V2 | Left as built. Decide in Step 6 whether this becomes `v3/` or replaces `v2/`. |
 | P-6 Density trade-off: 2 of 4 cards fully visible (V2: 4). The swap row is taller (69.8 px) because "replaces 2 lb Potatoes" takes its own line. | Validate | `summary.txt`; `packing.png` | No defect: the trade-off accepted in section 6 of the quality requirement, recorded as R-7 in the spec, and within the AC-3 boundary | Check its cost in AC-5 (the time boundary) |
 | P-7 I did not review the spec diff, plan or code before the agent implemented. The agent edited the spec, then the code, in one run (13:02–13:35). | All | Session log | Process finding | Recorded. The spec was written before the code in the same run, but I did not review it. |
-| P-8 AC-5 asks for the same packer in all six runs. Two packers (Sam/Haozhe and Diana) took turns. | Validate | Run notes | Process finding | Reported as run. The branch-vs-V2 comparison is still paired run by run, but packer differences add noise. |
+| P-8 AC-5 asks for the same packer in all six runs. Two packers (Sam/Haozhe and Diana) took turns. AC-5 also asks for work gloves; we had none, so the runs used winter gloves. | Validate | Run notes | Process finding | Reported as run. The branch-vs-V2 comparison is still paired run by run, but packer differences add noise. |
 | P-9 The lines left wrong in V2 runs 3 and 5, and which packer did runs 4–6, were not recorded. | Validate | Run notes | Process finding | Recorded. It does not change the pass or fail result. Record them in any repeat. |
 | P-10 No colour-blind packer took part. The colour-vision part of Hank's request rests on AC-2 (non-colour cues) and `packing-gray.png` only. | Validate | Packer feedback | Requirements issue: assumption A-11 (grayscale is a fair test) stays untested with a real user | Recorded. Ask Hank whether a colour-blind crew member can try the list. |
 | P-11 A packer tapped "Mark box checked" before all lines were ticked. The disabled button gives no reason; the packer worked it out from the unticked lines. | Validate | Packer feedback | Not a defect against FR-016 or FR-025. A possible usability gap that no criterion covers | Recorded as a candidate for a later change: say "N lines left" on or near the button. |
