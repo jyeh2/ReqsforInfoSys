@@ -43,7 +43,7 @@ MERMAID = r'''flowchart TB
     SG13["SG-13: Pack the correct box for each member"]
     SG14["SG-14: Apply approved swaps to the packing list"]
     SG15["SG-15: Packers check the current list"]
-    SQ1(["SQ-1 (softgoal, CR-4): Packing list readable and usable by every crew member (gloves, color vision)"])
+    SG21(["SG-21 (softgoal, CR-4): Packing list readable and usable by every crew member (gloves, color vision)"])
 
     SG1 --> SG2
     SG1 --> SG5
@@ -67,7 +67,7 @@ MERMAID = r'''flowchart TB
     SG11 -. "approved swaps" .-> SG14
     SG14 -. "latest checklist" .-> SG15
     SG17 -. "do not silently alter" .-> SG15
-    SQ1 -. "+ (FR-025)" .-> SG15
+    SG21 -. "+ (FR-025)" .-> SG15
 
     subgraph CUTOFF["C-1: Swap cutoff (conflict)"]
         REQ24["Proposal A: stop changes 24 hours before packing (A2 model only; no interview evidence)"]
@@ -104,7 +104,7 @@ MERMAID = r'''flowchart TB
     class RULE decision
     class OLD superseded
     class NOTE unresolved
-    class SQ1 softgoal
+    class SG21 softgoal
 '''
 
 

@@ -185,8 +185,8 @@ member's list includes the substitute; check all items and mark the box done.
 4. **Given** the box is not yet confirmed, **When** a packer opens packing, **Then** they see that
    packing lists are not available until the box is confirmed. (FR-015)
 5. **[CR-4]** **Given** a confirmed box on a 1280 × 800 touch screen, **When** the packer taps anywhere on
-   a line, **Then** that line (and no other) is ticked, and every line and box button is at least 48 × 48
-   CSS px. Tapping a ticked line again unticks it. (FR-025, FR-016)
+   a line, **Then** that line (and no other) is ticked, and every line and box button is at least 44 × 44
+   CSS px (target 48 × 48). Tapping a ticked line again unticks it. (FR-025, FR-016)
 6. **[CR-4]** **Given** a packer ticks a line, **When** they look at the list in grayscale, **Then** the
    ticked line shows the word "Packed" and its item text is struck through, while unticked lines show
    "To pack"; no line moves or changes order. (FR-025)
@@ -289,7 +289,7 @@ member's list includes the substitute; check all items and mark the box done.
   the item text), keeping text contrast of at least 4.5:1 and without moving or reordering lines; (c) show
   item text at 16 px or larger (target 18 px); (d) mark each swap line with a text marker containing the
   word "Swap", at least as large as the item text and placed before the item name, and name the replaced
-  item on the same line. The lines on each list, their order, and FR-015, FR-016 and FR-017 MUST NOT
+  item within the same list line (a second text row inside the line is allowed). The lines on each list, their order, and FR-015, FR-016 and FR-017 MUST NOT
   change, and at least 2 member cards MUST be fully visible at 1280 × 800 without scrolling.
 - **FR-017** [SG-17, SG-15]: When packing starts, the packing lists MUST be locked: requests still
   pending become "Not reviewed before packing", and no request, edit or approval changes a list

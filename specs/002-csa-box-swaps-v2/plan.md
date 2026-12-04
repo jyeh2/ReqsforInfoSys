@@ -45,8 +45,8 @@ the same origin do not share state
 
 **Performance Goals**: Not a concern at prototype scale
 
-**[CR-4] Usability targets**: Packer view on a 1280 × 800 touch screen: tap targets ≥ 48 × 48 CSS px,
-item text 18 px, 2 non-color ticked cues, 0 axe WCAG 2.2 A/AA violations, ≥ 2 cards fully visible
+**[CR-4] Usability targets**: Packer view on a 1280 × 800 touch screen: tap targets ≥ 44 × 44 CSS px (target 48 × 48),
+item text ≥ 16 px (target 18 px), ≥ 1 non-color ticked cue (target 2), 0 axe WCAG 2.2 A/AA violations, ≥ 2 cards fully visible
 (FR-025, SC-008)
 
 **Constraints**: `v1/` build output and the `v1` tag must stay unchanged; V2 builds with
