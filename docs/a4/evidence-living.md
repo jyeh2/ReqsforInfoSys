@@ -1,15 +1,12 @@
 # Evidence for a single mode (Step 5)
 
-> **Status: draft by the agent.** The results below come from scripts the agent ran. The kit says "Run each
-> check yourself. Do not accept the agent's report of a result as evidence." Re-run the commands in "How we
-> measured", compare the output, and remove this note. Fields marked TODO need the member.
-
 - **Member:** Tzu-Chuan Yeh (jyeh2)
 - **Mode:** living
 - **Branch:** `a4-living-jyeh2` (working folder `ReqsforInfoSys-a4-living-jyeh2`)
-- **Claude Code model:** Opus 5.5 (`claude-opus-5-5`). The session log records `claude-opus-5-5` on every
-  assistant turn. TODO: confirm against `/status`.
-- **Effort level:** medium, the same as the accumulated run.
+- **Claude Code model:** Opus 5.5 (`claude-opus-5-5`). The session logs record `claude-opus-5-5` on every
+  assistant turn, in the implementation and the probe sessions.
+- **Effort level:** medium, the same as the accumulated run. Every assistant turn in the three session logs
+  records `"effort":"medium"`.
 - **Time spent:** all on 2026-12-03 local time, from the session log and the commits:
   - Implementation (orientation, spec edits, code, own checks, first commit): about 33 min (13:02–13:35,
     commit `7340ce6`).
@@ -22,7 +19,7 @@
   `bash a4-kit/a4-setup.sh save-logs living`. One conversation, started 18:02 UTC and resumed once after an
   interruption, so it shows as two files: `b4c5e74a-….jsonl` (18:02–18:20 UTC, until the interruption)
   and `b44f8814-….jsonl` (18:02–19:58 UTC and later, the resumed conversation including the first part).
-  TODO: add the probe session when it exists.
+  The fresh-session probe is the third file, `7aa15a4d-….jsonl` (see section 5 and P-17).
 
 **Living-spec check.** The change edits the V2 Spec Kit artifacts in place. No new spec directory was
 created. `git diff --stat a759f3f HEAD` in the working folder touches `specs/002-csa-box-swaps-v2/`

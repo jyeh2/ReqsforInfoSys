@@ -6,7 +6,7 @@
 - **Starting point:** preserved Prototype V2, created by `bash a4-kit/a4-setup.sh discarded`
 - **Implementation commit:** `ff1f918` — `A4-CR-4: make the Packer list usable with gloves and without color`; committed locally, not pushed during Step 5
 - **Claude Code model:** Opus 5.5 (`claude-opus-5-5`) in the implementation and fresh-session probe (Claude Code v2.1.336)
-- **Effort level:** **Medium** in the implementation and fresh-session probe. 
+- **Effort level:** **High** in the implementation and fresh-session probe. The implementation log shows `/effort high` ("Set effort level to high"), and every assistant turn in both logs records `"effort":"high"` (see P-5). 
 - **Auto-memory:** Off in the checked sessions; no prior A3 specification was supplied to Claude. Project `CLAUDE.md` was an empty temporary file and was removed.
 - **Time spent:** Approximately **3 hours** of active individual work, including setup, supervising implementation, testing, and reviewing results (member estimate, not inferred from chat/session timestamps).
 - **Session logs:** `docs/a4/session-logs-discarded/`; the member ran `bash a4-kit/a4-setup.sh save-logs discarded` and reports reviewing the logs for private information. Two session logs were also supplied for review: implementation (`dcd2cb6a-fb65-4ac2-bb23-66f1d53dd444.jsonl`) and fresh-session probe (`0ca17a15-f6c2-4967-b4f6-01c14bee28b7.jsonl`).
