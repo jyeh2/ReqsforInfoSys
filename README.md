@@ -41,11 +41,11 @@ Prototype V3.
 
 ## Versions at a glance
 
-| | Version 1 | Version 2 |
-|---|---|---|
-| Spec Kit artifacts | [`specs/001-csa-box-swaps/`](specs/001-csa-box-swaps/) | [`specs/002-csa-box-swaps-v2/`](specs/002-csa-box-swaps-v2/) |
-| Swap cutoff | D-1: earlier of two proposals → Wed 08:00 | D-2: Wednesday evening (Hank) → 20:00 assumed; still provisional |
-| Key change | — | Members see changes to the provisional estimate; "requests closed" is separate from "list locked"; Lucia is warned to publish before the cutoff |
+| | Version 1 | Version 2 | Version 3 |
+|---|---|---|---|
+| Spec Kit artifacts | [`specs/001-csa-box-swaps/`](specs/001-csa-box-swaps/) | [`specs/002-csa-box-swaps-v2/`](specs/002-csa-box-swaps-v2/) | Living V2 spec on [`a4-living-jyeh2`](https://github.com/jyeh2/ReqsforInfoSys/tree/a4-living-jyeh2/specs/002-csa-box-swaps-v2), CR-4 text marked **[CR-4]** |
+| Swap cutoff | D-1: earlier of two proposals → Wed 08:00 | D-2: Wednesday evening (Hank) → 20:00 assumed; still provisional | Unchanged from V2 |
+| Key change | — | Members see changes to the provisional estimate; "requests closed" is separate from "list locked"; Lucia is warned to publish before the cutoff | A4-CR-4: Packer list usable with gloves and without colour (FR-025, SC-008): whole-line 44–48 px tap targets, 18 px text, "Packed" cue, "Swap" marker first |
 
 To try either prototype, use the **role switcher** (Lucia, member or packer) and the **demo clock** in
 the header. Use **Reset demo** to start over. All data is mock data.

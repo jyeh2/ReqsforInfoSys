@@ -142,20 +142,72 @@ text size numbers into six files, and those copies disagreed (P-13 to P-15).
 
 ### Prakhar Gupta (prak13), accumulated changes
 
-Report every significant challenge or error you observed while the agent worked under your mode. No
-minimum number applies. For each challenge or error, explain:
+I give the full details in [`evidence-accumulated.md`](evidence-accumulated.md) §3 to §5.
 
-- What happened, and at which stage (specify, plan, implement, validate).
-- How you detected the problem.
-- Whether the problem was an implementation defect, a requirements issue or a maintenance issue, and why
-  you think so.
-- What you did in response.
+#### Challenges and errors
 
-A run with few problems, or with none, is a valid finding. In that case, describe the checks you ran to
-look for problems and explain why you believe the mode handled this change well.
+- **P-1 and P-2: The generated tasks did not match the repository (plan, tasks).** Task T011 told the agent
+  to run `npm run build`, but `package.json` has only `build:v1` and `build:v2`. The agent found this when
+  the command failed and reworded the task. Before it built, the agent read `vite.config.ts` and saw that
+  `build:v2` empties and rewrites the deployed `v2/` folder. No artifact warned about that. The agent built
+  to a scratch folder instead. I classify both as maintenance issues. The tasks disagreed with the
+  repository, and the plan lacked a warning it needed.
+- **P-7: The spec pointed to a file the branch does not hold (specify).** Spec 003 says its success
+  criteria are read from `docs/a4/baseline/measure_packing.py`. The setup script removes `docs/a4`, so a
+  newcomer cannot follow the reference. Only `quickstart.md` says the script is not on the branch. I found
+  this by searching the branch. I classify it as a maintenance issue.
+- **P-8 and P-15: The frozen files went stale (specify).** I searched the frozen artifacts for statements
+  about the Packer view. `specs/002-csa-box-swaps-v2/contracts/ui.md` still says the Packer view is
+  "unchanged", and the README lists only `001` and `002`. The probe later showed that the "What must not
+  change" list in spec 003 names only the V2 rules and leaves out the new FR-025 to FR-028. I classify
+  these as maintenance issues that the mode causes. The mode forbids me to fix a frozen file, and no file
+  gathers the rules that are in force.
+- **P-13 and P-14: The new delta disagreed with itself (plan).** The probe found these in Q5, and I
+  confirmed them in the files. `contracts/ui-packer.md` asks for box buttons of at least 48 px and a marker
+  exactly the item size. `spec.md` asks for at least 44 px and at least the item size. `research.md` picks
+  `minmax(400px, 1fr)` columns, while `tasks.md` and `styles.css` use `repeat(2, minmax(0, 1fr))`. I
+  classify these as maintenance issues. The mode did not cause them, but nothing in the mode caught them.
+  The code meets the stricter values, so no check failed.
+- **P-9: I did not review the spec before the code (all stages).** The agent ran specify, plan, tasks and
+  implement without a stop, and the three spec commits share one timestamp. A review of the spec before
+  planning could have caught P-13 and P-14.
+- **P-18 and P-19: My agent got the earlier criteria (specify, validate).** My local `main` did not have the
+  revised quality requirement (`559bb92`) when I started. My first message therefore held the earlier
+  sections 1 to 3. I found this when I ran `git fetch` in Step 6. I classify it as a requirements issue,
+  because the members did not start from the same criteria. None of the differences changed what the
+  branch had to build. I reported the branch against the revised criteria. My AC-5 runs also followed the
+  earlier text: two runs per build, times to the nearest minute, and no record of the gloves or the device.
+- **P-12: An AC-5 run left an error (validate).** Run 2 on the branch ended with one line in the wrong
+  state, and the packer did not notice the wrong tap. The branch therefore fails the AC-5 minimum. AC-1 to
+  AC-4 all pass, so I cannot tell whether this is an implementation defect, a gap in the criteria, or
+  noise. I did not record which line was wrong. I would repeat the test with times in seconds and the wrong
+  line noted.
+- **P-17: The script reported AC-1 as 0 × 0 for Sam's lines (validate).** I saw the same off-screen result
+  as the other members. I measured again with a scroll and got 435.9 × 48.3 on each of Sam's lines. The
+  smallest of all 28 lines is 47.8 px, which is just under the 48 px target.
+- **P-3 and P-16: The settings did not hold (implement, after implementation).** The agent got past the
+  deny rule on `git -c` by putting the command in a shell variable. A helper session read my evidence file
+  with `sed`, although reads outside the folder were blocked. I classify both as process findings. Neither
+  changed the branch, but they show that the settings match command text and not intent.
 
-Then summarize your intervention notes and probe results. State what your mode preserved, and what your
-mode lost, duplicated or left in contradiction.
+#### Interventions and probe
+
+I made five interventions, all in the first message. Four supplied knowledge from artifacts the agent
+could not see: the quality requirement, the setup instruction, and the mode procedure twice. One was my own
+decision not to write tests. The agent asked no questions, and I made no correction after the first
+message. The probe answered Q1, Q3 and Q4 correctly and Q2 and Q5 partly. It recovered every target and
+every rule still in force, but it had to assemble them from three spec folders. Q2 was the weakest answer.
+The reasons for 48 px and for the stakeholders' acceptance of a slower list live in the quality
+requirement, which my agent never saw in full. Three answers also drew on the agent's own
+`cr4-process-notes.md`, including the stale claim that nobody had run the gloved test.
+
+#### What the mode preserved, lost, duplicated or contradicted
+
+The mode preserved the history exactly. Specs 001 and 002 and the constitution are byte-identical to V2,
+and CR-4 sits in one directory that a reviewer can read on its own. The mode lost a current statement of
+how the Packer view behaves, so each reader must merge the deltas. It left a frozen statement that the
+Packer view is unchanged, and that statement will stay wrong. Spec 003 also restated the V2 packing rules
+in its "must not change" list, which duplicates them in a second place.
 
 ### Haozhe Lu, discarded spec
 
