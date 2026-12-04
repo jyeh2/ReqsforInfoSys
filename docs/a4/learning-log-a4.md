@@ -212,6 +212,33 @@ in its "must not change" list, which duplicates them in a second place.
 
 ### Haozhe Lu, discarded spec
 
+I give the full details in [`evidence-discarded.md`](evidence-discarded.md) §3 to §5.
+
+#### Challenges and errors
+
+- **P-1: The agent implemented before writing the spec (specify, plan, implement).** Claude changed `PackingView.tsx` and `styles.css` before creating the new `spec.md` and `plan.md`. I noticed this when reviewing its work and asked it to write the missing files. I classify this as a maintenance/process issue. The new spec describes the working code, but it did not guide the implementation. This matters because the Discarded mode is still supposed to create a new spec before implementing the change.
+
+- **P-2: An unrelated file changed during implementation (implement).** Running `npm install` modified `frontend/package-lock.json`. Claude could not restore the file because of its command permissions. I restored it manually and checked that the working tree was clean. I classify this as a maintenance/tooling issue. The final commit contains only the intended CR-4 changes.
+
+- **P-3: The measurement script reported incorrect sizes for offscreen lines (validate).** The original AC-1 script reported 0 × 0 for all seven lines on Sam's card, even though the lines were present below the visible area. I inspected the screenshot and the script and found that it did not scroll before measuring. I made a separate copy with `scrollIntoView` and measured a minimum of 435.6 × 51.6 px. I classify this as a requirements/measurement issue because the procedure did not correctly handle a layout allowed by AC-3. I kept both sets of results instead of replacing the original evidence.
+
+- **P-4: The fresh session found missing references (validate).** The probe identified references to old spec files that no longer exist on this branch. It also reported differences between the current source and the deployed V1/V2 copies. I classify the missing references as maintenance issues. The older deployed versions are intentional baselines, so their different interfaces are not defects.
+
+
+#### Interventions and probe
+
+I made two main interventions. My first prompt supplied QR-1 and AC-1 to AC-5 from `quality-requirement.md`, which the isolated agent could not read as a file. My second intervention asked the agent to create the missing spec and plan after I found that it had implemented the change first. That instruction came from the assignment's Discarded mode procedure. I also restored the unrelated lockfile manually, but this did not supply any new requirements knowledge to the agent.
+
+The branch met all five acceptance criteria at their minimum. AC-1 to AC-4 reached their targets. In AC-5, the median time was 50 seconds compared with 55 seconds on V2, and all three runs ended with zero errors. The ideal target of zero wrong taps was not met. I found no regressions in the checks I performed. All 33 unit tests passed, although 10 of the 19 V2 requirements were checked indirectly rather than through separate browser tests.
+
+The fresh-session probe answered Q1 to Q4 correctly and Q5 partly correctly. It recovered the new accessibility targets, the reason for the change, the tradeoff in screen density, and the original packing rules. It also identified real missing references, but treated the intentionally preserved V1/V2 copies as conflicting behavior.
+
+#### What the mode preserved, lost, duplicated or contradicted
+
+The Discarded mode kept the working code and tests but removed the earlier specifications and their rationale. Claude could recover important packing rules from `domain/`, `state/` and the existing tests. It also created a new spec describing CR-4, so the fresh session could find the new requirements without seeing the original group documents.
+
+The main loss was the reasoning behind older requirements. The code shows what the system does, but it does not always explain why a rule exists or which stakeholder requested it. The new spec restates some existing behavior, but it cannot fully replace the removed history. References to deleted files also remain. I found that this mode can produce a working implementation for a small UI change, but future changes would require more effort to recover the original intent and verify that older requirements still hold.
+
 ## 4. Mode Comparison (group)
 
 | Measure | Living spec | Accumulated changes | Discarded spec |
