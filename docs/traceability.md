@@ -1,4 +1,9 @@
-# Requirements Traceability Matrix — Prototype V1
+# Requirements Traceability Matrix
+
+Sections 1–4 are the Assignment 3 evaluation of Prototype V1, and section 5 is the V2 re-evaluation.
+Section 6 adds Assignment 4: change request A4-CR-4 as built on the selected branch
+[`a4-living-jyeh2`](https://github.com/jyeh2/ReqsforInfoSys/tree/a4-living-jyeh2), deployed as
+[Prototype V3](https://jyeh2.github.io/ReqsforInfoSys/v3/).
 
 **Evaluated build**: V1 (`v1` tag) at https://jyeh2.github.io/ReqsforInfoSys/v1/
 **Evaluation date**: 2026-11-08
@@ -14,6 +19,9 @@ unit tests in `frontend/src/**/*.test.ts`. Interview evidence was checked agains
   [`transcripts/README.md`](../transcripts/README.md).
 - **Goal**: SG ID in [`goal-model.md`](goalmodel/goal-model.md).
 - **Code**: path under `frontend/src/`.
+- **Change request**: the request that introduced or modified the row. `A3` means the row comes from the
+  Assignment 3 spec and no A4 change request touched it. A4 requests are analyzed in
+  [`a4/analysis.md`](a4/analysis.md).
 - **Status** compares the running prototype with the requirement *and* the stakeholder need behind
   it:
   - **Fully satisfied**: matches the spec and the evidence.
@@ -23,45 +31,45 @@ unit tests in `frontend/src/**/*.test.ts`. Interview evidence was checked agains
 
 ## 1. Sprint requirements
 
-| Requirement | Interview evidence | Goal | Code / Implementation | Status |
-|---|---|---|---|---|
-| **FR-001** Show harvest items with available qty and unit value | T2/Lucia:10 ("check what the growers expect to harvest and draft a box list"); T3/Lucia:30 (plans from "Hank's harvest estimate, the cooler stock") | SG-3 | `components/PlannerView.tsx` harvest table; `data/mockWeek.ts` | Fully satisfied |
-| **FR-002** Box value vs promised share value, with shortfall | T3/Lucia:15 (box must "reach the minimum retail value we advertised"); T3/Lucia:22 (wants the total calculated, "warning me early if it was under") | SG-4 | `domain/plan.ts` `boxValue`; `PlannerView.tsx` summary | Fully satisfied |
-| **FR-003** Flag items whose qty × members exceeds harvest | T1/Lucia:41 (compare harvest "with the CSA allocations before packing starts"); T1/Lucia:16 (flag shortages) | SG-3, SG-4 | `domain/plan.ts` `infeasibleItems`; row highlight "Not enough harvest" | Fully satisfied |
-| **FR-004** Publish as provisional only when valid | T2/Lucia:40 (members "see the first post and assume it's final") | SG-2, SG-6 | `domain/plan.ts` `canPublish`; `state/reducer.ts` `publish` | Fully satisfied |
-| **FR-005** Confirm box, record time | T2/Lucia:35 ("publish the finalized box contents … from one place") | SG-7 | `state/reducer.ts` `confirm` (snapshot `confirmedLines`) | Fully satisfied |
-| **FR-006** Member sees Draft / "Provisional — may change" | T2/Lucia:40; T2/Raj:91 ("best current estimate … with a notification when something changes") | SG-6 | `components/MemberView.tsx` status badge + notice | Partially satisfied — O-1 |
-| **FR-007** Member sees confirmed contents and time | T3/Raj:67 ("knowing the final box contents early enough to plan meals") | SG-7 | `domain/memberBox.ts` `memberBox`; `MemberView.tsx` | Fully satisfied |
-| **FR-008** Changes after confirmation marked (new + replaced item) | T2/Lucia:35 ("clearly mark any changes"); T3/Raj:96 ("what was replaced, why") | SG-7 | `domain/memberBox.ts` `memberChanges`; change tag in `MemberView.tsx` | Partially satisfied — O-8, O-10 |
-| **FR-009** Display provisional cutoff computed by D-1 | T3/Hank-b:65 ("for a Friday box, we'd want the pause or swap by Wednesday evening"); T3/Raj:72 ("the farm sets a clear cutoff"); T3/Raj:98 ("at least 48 hours before pickup"). **No transcript supports Proposal A (24 h before packing).** | SG-16 | `domain/schedule.ts` `computeCutoff`; `components/CutoffNotice.tsx` | Partially satisfied — O-2 |
-| **FR-010** Offer only farm-approved substitutes with stock | T3/Hank-b:63 (swapping "gets unrealistic when we're already sorting a short harvest"); T3/Raj:72 ("limited by what's actually available") | SG-10 | `domain/swaps.ts` `substituteOptions`, `remainingQty` | Partially satisfied — O-4, O-11 |
-| **FR-011** Member requests a swap before cutoff | T1/Raj:19 ("let me swap an item before packing is finalized"); T2/Raj:52 ("a cutoff for requesting substitutions") | SG-9 | `domain/swaps.ts` `validateRequest`; swap form in `MemberView.tsx` | Fully satisfied |
-| **FR-012** Lucia approves / declines; approve blocked if stock short | T3/Lucia:65 ("one member record showing the request, whether I approved it"); T3/Lucia:68 (promised a swap without checking stock) | SG-11 | `domain/swaps.ts` `canApprove`, `canDecline`; `components/RequestsView.tsx` | Partially satisfied — O-5, O-12 |
-| **FR-013** Status visible to member and Lucia | T2/Raj:100 ("pending, approved, or unavailable"); T3/Raj:65 (wants "a confirmation showing that the swap was accepted") | SG-12 | `domain/swaps.ts` `effectiveStatus`, `STATUS_LABEL`; `MemberView.tsx`, `RequestsView.tsx` | Partially satisfied — O-5, O-9 |
-| **FR-014** Late requests recorded as Declined with reason | T3/Hank-b:65 (later changes "throw off the whole count"); T3/Lucia:63 (last-minute swaps after packing) | SG-17, SG-9 | `domain/swaps.ts` `lateReason`, `validateRequest`; `state/reducer.ts` `submitRequest` | Partially satisfied — O-3, O-7 |
-| **FR-015** Per-member packing list with approved swaps applied | T3/Lucia:81 ("one shared packing list that updates when I approve a swap"); T1/Lucia:62 (swap missed because the printed list was stale) | SG-14 | `domain/packing.ts` `packingList`; `components/PackingView.tsx` | Fully satisfied |
-| **FR-016** Check each line; box "Checked" only when all checked | T2/Lucia:10 ("a checklist for each member so swaps or special notes don't get missed"); T3/Lucia:84 | SG-15 | `domain/packing.ts` `allLinesChecked`, `isBoxChecked`; `PackingView.tsx` | Fully satisfied |
-| **FR-017** Lists lock at packing; pending → "Not reviewed before packing" | T3/Lucia:81 ("Before Thursday packing starts, I'd like a warning if a member's request hasn't been included") | SG-17, SG-15 | `domain/swaps.ts` `effectiveStatus`; `canApprove` (packing phase) | Partially satisfied — O-6 |
-| **FR-018** Confirmed box editable only before cutoff | T3/Hank-b:65; T3/Lucia:63 | SG-7, SG-17 | `domain/plan.ts` `canEditPlan`; disabled inputs + message in `PlannerView.tsx` | Fully satisfied |
-| **FR-019** Role switcher (prototype support) | — (prototype support) | — | `components/Header.tsx` | Fully satisfied |
-| **FR-020** Demo clock (prototype support) | — | — | `components/Header.tsx` presets + date-time input | Fully satisfied |
-| **FR-021** Reset demo (prototype support) | — | — | `state/reducer.ts` `reset`; `state/store.tsx` | Fully satisfied |
-| **FR-022** No allergen / food-safety claims | T2/Raj:38 (child's nut allergy; wants allergen info before pickup) | Constitution VII | Banner in `components/Header.tsx`; no allergen fields in data | Fully satisfied (as a limit; the need itself is out of scope, see §2) |
+| Requirement | Interview evidence | Goal | Code / Implementation | Status | Change request |
+|---|---|---|---|---|---|
+| **FR-001** Show harvest items with available qty and unit value | T2/Lucia:10 ("check what the growers expect to harvest and draft a box list"); T3/Lucia:30 (plans from "Hank's harvest estimate, the cooler stock") | SG-3 | `components/PlannerView.tsx` harvest table; `data/mockWeek.ts` | Fully satisfied | A3 |
+| **FR-002** Box value vs promised share value, with shortfall | T3/Lucia:15 (box must "reach the minimum retail value we advertised"); T3/Lucia:22 (wants the total calculated, "warning me early if it was under") | SG-4 | `domain/plan.ts` `boxValue`; `PlannerView.tsx` summary | Fully satisfied | A3 |
+| **FR-003** Flag items whose qty × members exceeds harvest | T1/Lucia:41 (compare harvest "with the CSA allocations before packing starts"); T1/Lucia:16 (flag shortages) | SG-3, SG-4 | `domain/plan.ts` `infeasibleItems`; row highlight "Not enough harvest" | Fully satisfied | A3 |
+| **FR-004** Publish as provisional only when valid | T2/Lucia:40 (members "see the first post and assume it's final") | SG-2, SG-6 | `domain/plan.ts` `canPublish`; `state/reducer.ts` `publish` | Fully satisfied | A3 |
+| **FR-005** Confirm box, record time | T2/Lucia:35 ("publish the finalized box contents … from one place") | SG-7 | `state/reducer.ts` `confirm` (snapshot `confirmedLines`) | Fully satisfied | A3 |
+| **FR-006** Member sees Draft / "Provisional — may change" | T2/Lucia:40; T2/Raj:91 ("best current estimate … with a notification when something changes") | SG-6 | `components/MemberView.tsx` status badge + notice | Partially satisfied — O-1 | A3 |
+| **FR-007** Member sees confirmed contents and time | T3/Raj:67 ("knowing the final box contents early enough to plan meals") | SG-7 | `domain/memberBox.ts` `memberBox`; `MemberView.tsx` | Fully satisfied | A3 |
+| **FR-008** Changes after confirmation marked (new + replaced item) | T2/Lucia:35 ("clearly mark any changes"); T3/Raj:96 ("what was replaced, why") | SG-7 | `domain/memberBox.ts` `memberChanges`; change tag in `MemberView.tsx` | Partially satisfied — O-8, O-10 | A3 |
+| **FR-009** Display provisional cutoff computed by D-1 | T3/Hank-b:65 ("for a Friday box, we'd want the pause or swap by Wednesday evening"); T3/Raj:72 ("the farm sets a clear cutoff"); T3/Raj:98 ("at least 48 hours before pickup"). **No transcript supports Proposal A (24 h before packing).** | SG-16 | `domain/schedule.ts` `computeCutoff`; `components/CutoffNotice.tsx` | Partially satisfied — O-2 | A3 |
+| **FR-010** Offer only farm-approved substitutes with stock | T3/Hank-b:63 (swapping "gets unrealistic when we're already sorting a short harvest"); T3/Raj:72 ("limited by what's actually available") | SG-10 | `domain/swaps.ts` `substituteOptions`, `remainingQty` | Partially satisfied — O-4, O-11 | A3 |
+| **FR-011** Member requests a swap before cutoff | T1/Raj:19 ("let me swap an item before packing is finalized"); T2/Raj:52 ("a cutoff for requesting substitutions") | SG-9 | `domain/swaps.ts` `validateRequest`; swap form in `MemberView.tsx` | Fully satisfied | A3 |
+| **FR-012** Lucia approves / declines; approve blocked if stock short | T3/Lucia:65 ("one member record showing the request, whether I approved it"); T3/Lucia:68 (promised a swap without checking stock) | SG-11 | `domain/swaps.ts` `canApprove`, `canDecline`; `components/RequestsView.tsx` | Partially satisfied — O-5, O-12 | A3 |
+| **FR-013** Status visible to member and Lucia | T2/Raj:100 ("pending, approved, or unavailable"); T3/Raj:65 (wants "a confirmation showing that the swap was accepted") | SG-12 | `domain/swaps.ts` `effectiveStatus`, `STATUS_LABEL`; `MemberView.tsx`, `RequestsView.tsx` | Partially satisfied — O-5, O-9 | A3 |
+| **FR-014** Late requests recorded as Declined with reason | T3/Hank-b:65 (later changes "throw off the whole count"); T3/Lucia:63 (last-minute swaps after packing) | SG-17, SG-9 | `domain/swaps.ts` `lateReason`, `validateRequest`; `state/reducer.ts` `submitRequest` | Partially satisfied — O-3, O-7 | A3 |
+| **FR-015** Per-member packing list with approved swaps applied | T3/Lucia:81 ("one shared packing list that updates when I approve a swap"); T1/Lucia:62 (swap missed because the printed list was stale) | SG-14 | `domain/packing.ts` `packingList`; `components/PackingView.tsx` | Fully satisfied | A3; [A4-CR-1](a4/analysis.md) (known defect, not fixed); [A4-CR-4](a4/analysis.md) (presentation, via FR-025) |
+| **FR-016** Check each line; box "Checked" only when all checked | T2/Lucia:10 ("a checklist for each member so swaps or special notes don't get missed"); T3/Lucia:84 | SG-15 | `domain/packing.ts` `allLinesChecked`, `isBoxChecked`; `PackingView.tsx` | Fully satisfied | A3; [A4-CR-4](a4/analysis.md) (whole-line tap and "Packed" cue, via FR-025; rule unchanged) |
+| **FR-017** Lists lock at packing; pending → "Not reviewed before packing" | T3/Lucia:81 ("Before Thursday packing starts, I'd like a warning if a member's request hasn't been included") | SG-17, SG-15 | `domain/swaps.ts` `effectiveStatus`; `canApprove` (packing phase) | Partially satisfied — O-6 | A3; [A4-CR-4](a4/analysis.md) keeps it unchanged (FR-025) |
+| **FR-018** Confirmed box editable only before cutoff | T3/Hank-b:65; T3/Lucia:63 | SG-7, SG-17 | `domain/plan.ts` `canEditPlan`; disabled inputs + message in `PlannerView.tsx` | Fully satisfied | A3 |
+| **FR-019** Role switcher (prototype support) | — (prototype support) | — | `components/Header.tsx` | Fully satisfied | A3 |
+| **FR-020** Demo clock (prototype support) | — | — | `components/Header.tsx` presets + date-time input | Fully satisfied | A3 |
+| **FR-021** Reset demo (prototype support) | — | — | `state/reducer.ts` `reset`; `state/store.tsx` | Fully satisfied | A3 |
+| **FR-022** No allergen / food-safety claims | T2/Raj:38 (child's nut allergy; wants allergen info before pickup) | Constitution VII | Banner in `components/Header.tsx`; no allergen fields in data | Fully satisfied (as a limit; the need itself is out of scope, see §2) | A3; [A4-CR-3](a4/analysis.md) not selected |
 
 ## 2. Elicited needs outside the V1 sprint scope
 
 These were deliberately left out of scope (goal model §1). They are listed so the matrix covers every
 stakeholder need we found, not only the ones we built.
 
-| Need | Interview evidence | Goal model | Code / Implementation | Status |
-|---|---|---|---|---|
-| Push / email notification when the box changes | T1/Raj:15, T1/Raj:21, T3/Raj:96 | Not modeled in V1 scope (spec "Out of Scope") | Not implemented | Not satisfied |
-| Standing preferences (e.g., "never beets") | T1/Raj:49, T2/Raj:31, T3/Raj:79 | Not in V1 scope | Not implemented | Not satisfied |
-| Small and large share sizes | T3/Lucia:41, T1/Lucia:41 | Not in V1 scope (spec A-5) | Not implemented (one share size) | Not satisfied |
-| Packing grouped by pickup route | T3/Lucia:41, T3/Lucia:73 | Not in V1 scope | Not implemented | Not satisfied |
-| Allergen / cross-contact information | T2/Raj:38, T2/Raj:46 | Out of scope (goal model §1) | Explicitly not claimed (FR-022) | Not satisfied |
-| Box holds / pauses and pickup redirection | T3/Lucia:41, T3/Raj:44 | Not in V1 scope | Not implemented | Not satisfied |
-| Phone or tablet use with unreliable internet in the packing shed | T3/Lucia:90 | Out of scope (offline sync) | Static web app; no offline mode | Not satisfied |
+| Need | Interview evidence | Goal model | Code / Implementation | Status | Change request |
+|---|---|---|---|---|---|
+| Push / email notification when the box changes | T1/Raj:15, T1/Raj:21, T3/Raj:96 | Not modeled in V1 scope (spec "Out of Scope") | Not implemented | Not satisfied | — |
+| Standing preferences (e.g., "never beets") | T1/Raj:49, T2/Raj:31, T3/Raj:79 | Not in V1 scope | Not implemented | Not satisfied | — |
+| Small and large share sizes | T3/Lucia:41, T1/Lucia:41 | Not in V1 scope (spec A-5) | Not implemented (one share size) | Not satisfied | — |
+| Packing grouped by pickup route | T3/Lucia:41, T3/Lucia:73 | Not in V1 scope | Not implemented | Not satisfied | — |
+| Allergen / cross-contact information | T2/Raj:38, T2/Raj:46 | Out of scope (goal model §1) | Explicitly not claimed (FR-022) | Not satisfied | [A4-CR-3](a4/analysis.md) (not selected) |
+| Box holds / pauses and pickup redirection | T3/Lucia:41, T3/Raj:44 | Not in V1 scope | Not implemented | Not satisfied | — |
+| Phone or tablet use with unreliable internet in the packing shed | T3/Lucia:90 | Out of scope (offline sync) | Static web app; no offline mode | Not satisfied | [A4-CR-4](a4/analysis.md) (tablet and touch use, via FR-025; offline still out of scope) |
 
 ## 3. Evaluation observations
 
@@ -116,16 +124,69 @@ Ranked by stakeholder impact. **The team decides** which ones go into the V2 spe
 [`quickstart.md`](../specs/002-csa-box-swaps-v2/quickstart.md) walkthrough on the built site, plus 33 unit
 tests. Only rows whose status changed are listed; all other rows in §1 are unchanged.
 
-| Requirement | Interview evidence | Goal | Code / Implementation (V2) | V1 status → V2 status |
-|---|---|---|---|---|
-| **FR-006 / FR-008** Estimate changes marked; confirmed-vs-estimate summary; units | T2/Lucia:35, T2/Lucia:40, T1/Raj:21, T3/Raj:96 | SG-6, SG-7 | `domain/memberBox.ts` `estimateChanges`, `confirmedVsEstimate`, `laterChanges`, `formatQty`; `MemberView.tsx` | Partially → **Fully satisfied** (O-1, O-8, O-10 resolved) |
-| **FR-009** Cutoff by D-2 (Wed 20:00); Proposals A, B and C shown with sources | T3/Hank-b:65, T3/Raj:98, T3/Lucia:41 | SG-16 | `domain/schedule.ts` `computeCutoff`; `CutoffNotice.tsx` | Partially → **Partially satisfied** (O-2 still open: D-2 is unconfirmed, and publishing before Raj's 48 h is only encouraged by a warning, not required) |
-| **FR-013** Status message matches current status | T3/Raj:104 | SG-12 | `MemberView.tsx` (last request + `effectiveStatus`) | Partially → **Partially satisfied** (O-9 fixed; O-5 decline reasons deferred) |
-| **FR-014** Late requests: "Received after the swap cutoff" | T3/Hank-b:65 | SG-17, SG-9 | `domain/swaps.ts` `lateReason` | Partially → **Fully satisfied** (O-3, O-7 resolved) |
-| **FR-023** (new) Draft warning; "not available this week" | T3/Lucia:41, T3/Raj:98 | SG-16, SG-6 | `PlannerView.tsx`; `domain/schedule.ts` `timeUntil`; `domain/swaps.ts` `swapsUnavailableThisWeek` | — → **Fully satisfied** |
-| **FR-024** (new) Requests closed vs list locked | T3/Lucia:81 | SG-17, SG-12 | `domain/swaps.ts` `closedMessage`; `MemberView.tsx` | — → **Fully satisfied** |
-| FR-010, FR-012, FR-017 | (see §1) | | unchanged | Partially (O-4, O-5, O-6, O-12 deferred) |
+| Requirement | Interview evidence | Goal | Code / Implementation (V2) | V1 status → V2 status | Change request |
+|---|---|---|---|---|---|
+| **FR-006 / FR-008** Estimate changes marked; confirmed-vs-estimate summary; units | T2/Lucia:35, T2/Lucia:40, T1/Raj:21, T3/Raj:96 | SG-6, SG-7 | `domain/memberBox.ts` `estimateChanges`, `confirmedVsEstimate`, `laterChanges`, `formatQty`; `MemberView.tsx` | Partially → **Fully satisfied** (O-1, O-8, O-10 resolved) | A3 (V1 → V2) |
+| **FR-009** Cutoff by D-2 (Wed 20:00); Proposals A, B and C shown with sources | T3/Hank-b:65, T3/Raj:98, T3/Lucia:41 | SG-16 | `domain/schedule.ts` `computeCutoff`; `CutoffNotice.tsx` | Partially → **Partially satisfied** (O-2 still open: D-2 is unconfirmed, and publishing before Raj's 48 h is only encouraged by a warning, not required) | A3 (V1 → V2) |
+| **FR-013** Status message matches current status | T3/Raj:104 | SG-12 | `MemberView.tsx` (last request + `effectiveStatus`) | Partially → **Partially satisfied** (O-9 fixed; O-5 decline reasons deferred) | A3 (V1 → V2) |
+| **FR-014** Late requests: "Received after the swap cutoff" | T3/Hank-b:65 | SG-17, SG-9 | `domain/swaps.ts` `lateReason` | Partially → **Fully satisfied** (O-3, O-7 resolved) | A3 (V1 → V2) |
+| **FR-023** (new) Draft warning; "not available this week" | T3/Lucia:41, T3/Raj:98 | SG-16, SG-6 | `PlannerView.tsx`; `domain/schedule.ts` `timeUntil`; `domain/swaps.ts` `swapsUnavailableThisWeek` | — → **Fully satisfied** | A3 (V1 → V2) |
+| **FR-024** (new) Requests closed vs list locked | T3/Lucia:81 | SG-17, SG-12 | `domain/swaps.ts` `closedMessage`; `MemberView.tsx` | — → **Fully satisfied** | A3 (V1 → V2) |
+| FR-010, FR-012, FR-017 | (see §1) | | unchanged | Partially (O-4, O-5, O-6, O-12 deferred) | A3 (V1 → V2) |
 
 **Observation status after V2**: resolved O-1, O-3, O-7, O-8, O-9, O-10. **Improved but still open: O-2**
 (evidence-based D-2 adopted; needs Lucia/Hank confirmation). Deferred, still recorded: O-4, O-5, O-6,
 O-11, O-12.
+
+## 6. Assignment 4: change request A4-CR-4 (Prototype V3)
+
+**Selected branch**: [`a4-living-jyeh2`](https://github.com/jyeh2/ReqsforInfoSys/tree/a4-living-jyeh2)
+(living mode, HEAD `7c5c64c`). **Deployed as**: https://jyeh2.github.io/ReqsforInfoSys/v3/.
+**Spec**: the living V2 spec on that branch, [`spec.md`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/specs/002-csa-box-swaps-v2/spec.md); text added
+for CR-4 is marked **[CR-4]**. **Evidence**: [`a4/evidence-living.md`](a4/evidence-living.md) (acceptance
+criteria AC-1 to AC-5, regression check, problems P-1 to P-17), measured against
+[`a4/quality-requirement.md`](a4/quality-requirement.md).
+
+**Source**: A4-CR-4, Hank (farm owner): the packing list has to be readable and usable for everybody on the
+crew, including packers wearing gloves and packers who cannot tell colors apart. Packers who cannot read the
+list skip or double-pack lines, so an approved swap can miss the member's box. Selection rationale:
+[`a4/analysis.md`](a4/analysis.md) Step 2.
+
+**Goal**: the branch adds the accessibility softgoal as **SQ-1** under SG-15 in its goal model. The group
+analysis names the same softgoal **SG-21**. Both IDs refer to the same goal.
+
+### 6.1 New and modified requirements
+
+| Requirement | Evidence | Goal | Code / Implementation (V3) | Status in V3 | Change request |
+|---|---|---|---|---|---|
+| **FR-025** (new) Packer view on a 1280 × 800 touch screen: (a) whole line is the tap target, lines and box buttons ≥ 44 × 44 px (target 48), tap again unticks; (b) ticked cue that is not the checkbox and not color (target two: "Packed" and strike-through), contrast ≥ 4.5:1, no line moves; (c) item text ≥ 16 px (target 18); (d) "Swap" marker before the item, at least item size, naming the replaced item; FR-015 to FR-017 unchanged; ≥ 2 cards fully visible | A4-CR-4 (Hank); T3/Lucia:86, T3/Lucia:90 (phone or tablet); T1/Lucia:62 (missed swap) | SQ-1 / SG-21 → SG-15, SG-14 | [`components/PackingView.tsx`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/components/PackingView.tsx); `.pack-*` rules in [`styles.css`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/styles.css) | **Fully satisfied** at target: AC-1 lines 435.6 × 52 px, box buttons 435 × 48 px (scrolled run, P-1); AC-2 four cues on 3 of 3 ticked lines, lowest contrast 5.57:1; AC-3 18 px on 28 of 28 lines; AC-4 "SWAP" 18 px before the item, names "2 lb Potatoes"; 2 of 4 cards visible (boundary minimum) | [A4-CR-4](a4/analysis.md) (new) |
+| **SC-008** (new) Gloved packer ticks 4 boxes: 0 errors left, ≤ 2 wrong taps per run (target 0), median time ≤ 120% of V2, 0 WCAG 2.2 A/AA violations | A4-CR-4 (Hank) | SQ-1 / SG-21 | AC-5 manual runs (iPad, nitrile-coated gloves); axe audit | **Partially satisfied**: minimum met (0 errors left in 3 of 3 runs, 1 wrong tap per run, all corrected; median 45 s = 87% of V2's 52 s; axe 0 violations). Target of 0 wrong taps not met (P-12) | [A4-CR-4](a4/analysis.md) (new) |
+| **FR-015** Per-member packing list with approved swaps | (see §1) | SG-14 | `domain/packing.ts` unchanged; swap line shown through FR-025 (d) | **Partially satisfied**: the regression check passed, but an open packing list does not show a newly approved swap until reload (A4-CR-1, known defect, not fixed in V3) | [A4-CR-1](a4/analysis.md) (defect); [A4-CR-4](a4/analysis.md) (presentation) |
+| **FR-016** Tick each line; box "Checked" only when all ticked | (see §1) | SG-15 | `domain/packing.ts` unchanged; whole-line tap in `PackingView.tsx`; new order test in [`domain/packing.test.ts`](https://github.com/jyeh2/ReqsforInfoSys/blob/a4-living-jyeh2/frontend/src/domain/packing.test.ts) | **Fully satisfied** (regression check: button disabled at 6 of 7, enabled at 7 of 7) | [A4-CR-4](a4/analysis.md) (modified presentation) |
+| **FR-017** Lists lock at packing | (see §1) | SG-17, SG-15 | unchanged | Unchanged from V2 (Partially satisfied, O-6 deferred) | [A4-CR-4](a4/analysis.md) (must not change) |
+| **Assumptions A-9 to A-12, trade-off R-7** (new) Tablet viewport; 44/48 px for gloves; grayscale as a stand-in for color vision; up to 20% slower accepted; density traded for readability | A4-CR-4; T3/Lucia:86, T3/Lucia:90, T1/Lucia:62 | SQ-1 / SG-21 | spec.md Assumptions and Risks | A-10 holds for the minimum only (P-12). A-11 untested with a real color-blind packer (P-10). A-12 holds (87% of V2 time). R-7 accepted (2 of 4 cards visible) | [A4-CR-4](a4/analysis.md) (new) |
+
+All other requirements that §1 and §5 mark as fully satisfied in V2 (FR-001 to FR-008, FR-011, FR-014,
+FR-018 to FR-024) were re-verified on the branch: 23 of 23 browser checks and 34 of 34 unit tests pass, with
+no regressions ([`a4/evidence-living.md`](a4/evidence-living.md) §2).
+
+### 6.2 Change requests not implemented in V3
+
+| Change request | Classification (Step 1) | Affected rows | Status |
+|---|---|---|---|
+| [A4-CR-1](a4/analysis.md) Open packing list shows the old item after a swap | Defect against FR-015 / US4 | FR-015 | Known defect, carried into V3. Fix needs no spec change |
+| [A4-CR-2](a4/analysis.md) Box page shows changes in too many ways | Change of approach | FR-006, FR-008 | Not selected; conflicts with CR-3 (goal SG-19) |
+| [A4-CR-3](a4/analysis.md) "Farm-approved" substitutes read as checked for nuts | Change of intent | FR-010, FR-022 | Not selected; only partly buildable without farm data (goal SG-20) |
+
+### 6.3 Open maintenance issues on the selected branch
+
+Found by the fresh-session probe ([`a4/evidence-living.md`](a4/evidence-living.md) §3). The V3 code meets the
+48 px target, so nothing fails today, but the spec artifacts disagree:
+
+- **P-13**: FR-025 (a) and A-10 give 44 px as the minimum, while US4 scenario 5, `plan.md`, `contracts/ui.md`
+  and `tasks.md` give 48 px as the requirement.
+- **P-14**: FR-025 (d) says the replaced item is named "on the same line"; `research.md` says "on a second
+  line". The code puts it on a second text row inside the same tap line.
+- **P-15**: `plan.md`, `contracts/ui.md` and `tasks.md` state only the target values, not FR-025's minimums.
+- **P-1**: the shared measurement script reports AC-1 as 0 × 0 for cards below the fold because it does not
+  scroll; AC-1 above uses the scrolled re-run.
