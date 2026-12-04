@@ -212,21 +212,6 @@ in its "must not change" list, which duplicates them in a second place.
 
 ### Haozhe Lu, discarded spec
 
-Report every significant challenge or error you observed while the agent worked under your mode. No
-minimum number applies. For each challenge or error, explain:
-
-- What happened, and at which stage (specify, plan, implement, validate).
-- How you detected the problem.
-- Whether the problem was an implementation defect, a requirements issue or a maintenance issue, and why
-  you think so.
-- What you did in response.
-
-A run with few problems, or with none, is a valid finding. In that case, describe the checks you ran to
-look for problems and explain why you believe the mode handled this change well.
-
-Then summarize your intervention notes and probe results. State what your mode preserved, and what your
-mode lost, duplicated or left in contradiction.
-
 ## 4. Mode Comparison (group)
 
 | Measure | Living spec | Accumulated changes | Discarded spec |
