@@ -357,5 +357,5 @@ Our biggest problems came from tooling and process and not from the modes. Our m
 scroll, and our agents read files outside the working folder. Two members did not review the spec between
 the steps, and the three members gave their agents different inputs. We would fix those problems before we
 change the mode. We ran each mode only once, so our results come from a pilot. We would repeat the same
-change with the same inputs, effort level and AC-5 procedure before a team commits to one mode. If the team chooses the living
-mode, we would also add a check that the spec files agree.
+change with the same inputs, effort level, work gloves and AC-5 procedure before a team commits to one
+mode. If the team chooses the living mode, we would also add a check that the spec files agree.
