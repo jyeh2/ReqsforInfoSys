@@ -1,6 +1,6 @@
-# A3 Prototype — Scoped Group Goal Model (V2)
+# Scoped Group Goal Model (V2, with Assignment 4 softgoals)
 
-**Status:** V2, revised in Step 5 after evaluating Prototype V1 (see §7 and [`../traceability.md`](../traceability.md)). Proposed for group review, not yet a confirmed team or stakeholder decision. The V1 version of this file is preserved at the `v1` tag.
+**Status:** V2, revised in Step 5 after evaluating Prototype V1 (see §7 and [`../traceability.md`](../traceability.md)). Proposed for group review, not yet a confirmed team or stakeholder decision. The V1 version of this file is preserved at the `v1` tag, and the V2 version at the `v2` tag. Assignment 4 added the softgoals SG-18 to SG-21 and the conflict C-2 (see §8 and [`../a4/analysis.md`](../a4/analysis.md)).
 
 **Files:** `goal_model_sprint.py` generates the editable Mermaid source `goal_model_sprint.mmd` and a Mermaid Live Editor link. Diagrams: [`goal_model_sprint.svg`](goal_model_sprint.svg) (V2, current) and [`goal_model_sprint_v1.svg`](goal_model_sprint_v1.svg) (V1, for comparison).
 
@@ -76,6 +76,8 @@ The wider A2 models disagree about whether CSA or restaurant promises take prece
 - **C-1** shows three cutoff alternatives (A, B and C), each labeled with its source.
 - **D-1** (grey, dashed) is the superseded V1 rule. **D-2** is our **proposed V2 rule**, not an approved final decision.
 - The red **Open** note makes the remaining schedule/approval question visible.
+- **Purple rounded nodes** are the Assignment 4 softgoals SG-18 to SG-21, each labeled with its change request. A `+` edge means the softgoal contributes positively to the goal it points to.
+- **C-2** holds the conflicting softgoals SG-19 and SG-20. **D-3** records that SG-20 takes priority.
 
 This document explains the model. **The assignment-required learning log** is still `learning-log.md`, which includes a concise summary of our Step 1 and Step 2 reasoning.
 
@@ -101,7 +103,7 @@ If stakeholders give a different packing time, update this table and spec assump
 | Lucia (farm planner) | SG-3, SG-4, SG-11 |
 | CSA member (e.g., Raj) | SG-9 (submitting a request) |
 | Packing crew | SG-15 |
-| CSA prototype (software) | SG-6, SG-7, SG-10, SG-12, SG-14, SG-16, SG-17 |
+| CSA prototype (software) | SG-6, SG-7, SG-10, SG-12, SG-14, SG-16, SG-17, SG-18, SG-19, SG-20, SG-21 |
 
 ## 7. Changes from V1 to V2
 
@@ -113,3 +115,32 @@ If stakeholders give a different packing time, update this table and spec assump
 | SG-6 now also covers marking changes to the provisional estimate. | O-1: estimate changes were invisible to members (T2/Lucia:40, T1/Raj:21). |
 
 Goal satisfaction after V1: SG-2 satisfied; SG-5, SG-8 and SG-13 partially satisfied (SG-13 via SG-15/O-6). After V2: SG-5 improved (O-1 resolved); SG-8 still partial (D-2 unconfirmed; O-4, O-5, O-12 deferred); SG-13 still partial (O-6 deferred). See the traceability matrix §5. Deferred goals and needs (decline reasons and alternatives, pre-packing warning, swap value, substitute quantities, standing preferences) remain recorded in [`../traceability.md`](../traceability.md) §3–§4.
+
+## 8. Assignment 4: softgoals from the change requests
+
+The change request packet (C5) contained four requests about non-functional qualities. Our goal model had
+no softgoal for any of them, so we added one softgoal per request. Each softgoal stays in the model whether or
+not we implemented its request. The full analysis is in [`../a4/analysis.md`](../a4/analysis.md).
+
+| ID | Softgoal | Contributes to | From | Status in Prototype V3 |
+| --- | --- | --- | --- | --- |
+| SG-18 | Open packing lists show Lucia's latest decisions (timeliness) | SG-14 (+) | A4-CR-1 (Lucia) | Not implemented. A defect against FR-015 and US4, deferred to a later fix without a spec change |
+| SG-19 | A member finds all changes to the box in one list (usability) | SG-5 (+), refines SG-6 and SG-7 | A4-CR-2 (Raj) | Not implemented. In conflict C-2 with SG-20 |
+| SG-20 | The swap screen does not mislead members about allergen checks (safety) | SG-10 (+), Constitution VII | A4-CR-3 (Raj) | Not implemented. Takes priority over SG-19 (D-3) |
+| SG-21 | Each crew member can read and use the packing list in the shed (accessibility) | SG-15 (+), protects SG-14 | A4-CR-4 (Hank) | **Implemented** (FR-025, SC-008), selected for V3. Trade-off R-7: less list density and some packing speed |
+
+**Reinforcement (SG-18 and SG-21).** Both softgoals protect the chain SG-11 → SG-14 → SG-15, so that an
+approved swap reaches the box. A live list does not help a crew that cannot read the swap line, and a readable
+list does not help when it is stale.
+
+### C-2: conflict on the member page (SG-19 vs SG-20)
+
+Raj makes both requests, and they pull the member page in opposite directions. SG-19 asks for fewer messages
+in one place. SG-20 asks for a new and prominent safety notice at the swap choice. One merged summary could
+bury the allergen notice, and the notice would add to the clutter Raj describes. We keep both softgoals in the
+model and mark the conflict between them in the diagram.
+
+**D-3, priority (A4 group decision):** SG-20 (A4-CR-3) takes priority over SG-19 (A4-CR-2). A missed allergen
+notice can harm a child, which we rate Major. Scattered change notes cost the member time, which we rate Minor.
+Raj himself calls the nut allergy "a safety constraint" (T1/Raj:52). We implemented neither request this
+sprint. When either request is taken up, the design must keep the allergen notice visible at the swap choice.

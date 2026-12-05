@@ -18,7 +18,7 @@ Supporting documents:
 
 | Document | Purpose |
 |---|---|
-| [`docs/goalmodel/goal-model.md`](docs/goalmodel/goal-model.md) | Goal model, A2 crosswalk, goal relationships, conflict C-1 and decisions D-1 → D-2 ([V2 diagram](docs/goalmodel/goal_model_sprint.svg) · [V1 diagram](docs/goalmodel/goal_model_sprint_v1.svg)) |
+| [`docs/goalmodel/goal-model.md`](docs/goalmodel/goal-model.md) | Goal model, A2 crosswalk, goal relationships, conflict C-1 and decisions D-1 → D-2; A4 softgoals SG-18 to SG-21, conflict C-2 and decision D-3 (§8) ([V2 diagram](docs/goalmodel/goal_model_sprint.svg) · [V1 diagram](docs/goalmodel/goal_model_sprint_v1.svg)) |
 | [`docs/traceability.md`](docs/traceability.md) | Requirements Traceability Matrix (interview → goal → requirement → code → status), V1 evaluation observations, V2 re-evaluation |
 | [`docs/v1-to-v2.md`](docs/v1-to-v2.md) | Summary of what changed between V1 and V2, and why |
 | [`transcripts/`](transcripts/) | Interview transcripts (Assignment 1) with a citation index |

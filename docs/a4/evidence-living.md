@@ -26,10 +26,22 @@ created. `git diff --stat a759f3f HEAD` in the working folder touches `specs/002
 (`spec.md`, `plan.md`, `research.md`, `tasks.md`, `quickstart.md`, `contracts/ui.md`),
 `docs/traceability.md` (new §6), `docs/goalmodel/` (softgoal SQ-1 in `.md`, `.py`, `.mmd`, `.svg`) and
 `README.md`. `specs/001-csa-box-swaps` and `.specify/memory` are byte-identical to the starting point
-(`git diff --quiet` exits 0). New and changed text is marked **[CR-4]**: FR-025, US4 scenarios 5–7,
+(`git diff --quiet` exits 0). See the consolidation check below. New and changed text is marked **[CR-4]**: FR-025, US4 scenarios 5–7,
 SC-008, A-9 to A-12 and R-7 in `spec.md`; V2-9 in `research.md`; Phase 8 (T021–T026) in `tasks.md`.
 Code: `PackingView.tsx`, new `.pack-*` rules in `styles.css`, one new test in `packing.test.ts`; `v2/`
 rebuilt.
+
+**Consolidation check (living-mode procedure).** The procedure says that when the repository holds more
+than one spec directory, the agent first consolidates them into one current `spec.md` and the effort is
+recorded. The branch holds two: `specs/001-csa-box-swaps` (V1) and `specs/002-csa-box-swaps-v2` (V2). The
+agent was not asked to consolidate, and the session logs show no consolidation step (P-18). We checked
+afterwards whether a consolidation was needed. `002` is a full copy of the `001` artifacts (spec, plan,
+research, data model, contracts, quickstart, tasks, checklists) that was then revised for V2, and its header
+says it "revises `001-csa-box-swaps`". Every requirement ID in `001/spec.md` (28 FR and SC IDs) appears again
+in `002/spec.md` (31 IDs), and superseded V1 rules such as D-1 are kept in `002` and marked superseded. So
+`002/spec.md` already stated every rule still in force, and the consolidation effort would have been close to
+zero. The cost of skipping it is that `001` still sits beside `002` without a note that it is historical.
+A newcomer has to infer from the header of `002` that `001` is no longer in force.
 
 **Which version of the criteria.** The agent read `docs/a4/quality-requirement.md` from the group
 repository at `559bb92`, which is the revised version ("fix CR-4 measurement script and clarify acceptance
@@ -174,6 +186,7 @@ No regressions found.
 | P-15 FR-025 gives a minimum and a target (16/18 px, 1/2 cues). `plan.md`, `contracts/ui.md`, `tasks.md` and `traceability.md` state only the target values as if fixed. | Plan / tasks | Fresh-session probe, Q5 | Maintenance issue: same pattern as P-13, lower risk | Recorded with P-13. |
 | P-16 The probe said the gloved test (SC-008) "hasn't been run". The AC-5 results exist only in this file on `main`. | Validate | Fresh-session probe, Q4 | Maintenance issue: the branch's living spec cannot hold results recorded elsewhere | Recorded. In Step 6, if this branch is selected, add the AC-5 result to `traceability.md` §6. |
 | P-17 The probe session was started by the implementation agent with `claude -p … --resume`, not opened by hand. | Validate | Session log | Process finding | It was a separate session with read-only tools and no access to the conversation, so the answers are independent. Its log is in `session-logs-living/` (`7aa15a4d-….jsonl`). |
+| P-18 The living-mode consolidation step was not run. The repository holds two spec directories (`001`, `002`), and the procedure asks the agent to consolidate them into one current `spec.md` first. | Specify (input) | Checking the branch against the mode procedure in Step 6; no consolidation step in the session logs | Process finding, with a maintenance side: `001` remains without a "superseded by `002`" note | No change to the branch. The check above shows that `002/spec.md` already restates every FR and SC of `001`, so the outcome of the change does not depend on the skipped step. In any repeat, run the consolidation step or add a note to `001` that `002` supersedes it. |
 
 ## 4. Interventions
 
